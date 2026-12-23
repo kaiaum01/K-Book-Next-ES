@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronLeft, ChevronRight, Layers } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Layers, Sparkles } from 'lucide-react';
 import type {
   ArtworkSetInfo,
   AspectRatioId,
@@ -25,6 +25,7 @@ interface SystemViewPreviewProps {
   onSelectIndex: (nextIndex: number) => void;
   onOpenMenu: () => void;
   onCompareSystem: (systemId: string) => void;
+  onOpenStudio: (systemId: string) => void;
   language: LanguageInfo;
   fontScale: number;
   showClock: boolean;
@@ -51,6 +52,7 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
   onSelectIndex,
   onOpenMenu,
   onCompareSystem,
+  onOpenStudio,
   language,
   fontScale,
   showClock,
@@ -269,7 +271,19 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
               </span>
             </div>
 
-            <div className="mt-3 flex items-center gap-2">
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => onOpenStudio(activeSystemId)}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-[11px] font-semibold uppercase tracking-wider transition-opacity hover:opacity-90 cursor-pointer"
+                style={{
+                  backgroundColor: scheme.selectionBg,
+                  color: scheme.selectionText,
+                }}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Refazer arte
+              </button>
               <button
                 type="button"
                 onClick={() => onCompareSystem(activeSystemId)}
@@ -288,8 +302,9 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
                 onClick={onOpenMenu}
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-[11px] font-semibold uppercase tracking-wider transition-opacity hover:opacity-90 cursor-pointer"
                 style={{
-                  backgroundColor: scheme.selectionBg,
-                  color: scheme.selectionText,
+                  backgroundColor: scheme.accentSoft,
+                  color: scheme.text,
+                  border: `1px solid ${scheme.panelBorder}`,
                 }}
               >
                 Menu Preview

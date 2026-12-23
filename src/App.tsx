@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Monitor, LayoutList, Grid3X3, FolderOpen, SlidersHorizontal } from 'lucide-react';
+import { Monitor, LayoutList, Grid3X3, FolderOpen, SlidersHorizontal, Sparkles } from 'lucide-react';
 import {
   COLOR_SCHEMES,
   FEATURED_SYSTEMS,
@@ -18,6 +18,7 @@ import type {
 import { SystemViewPreview } from './components/SystemViewPreview';
 import { MenuViewPreview } from './components/MenuViewPreview';
 import { ArtworkGallery } from './components/ArtworkGallery';
+import { ArtworkStudio } from './components/ArtworkStudio';
 import { AssetsInspector } from './components/AssetsInspector';
 import { ConfigSidebar } from './components/ConfigSidebar';
 import { CompareModal } from './components/CompareModal';
@@ -62,6 +63,7 @@ const DEFAULT_LANGUAGE: LanguageInfo = {
 
 const NAV_ITEMS: Array<{ id: AppView; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { id: 'system', label: 'System View', icon: Monitor },
+  { id: 'studio', label: 'Artwork Studio', icon: Sparkles },
   { id: 'menu', label: 'Menu & Metadata', icon: LayoutList },
   { id: 'gallery', label: 'Artwork Gallery', icon: Grid3X3 },
   { id: 'assets', label: 'Icons & Lang', icon: FolderOpen },
@@ -75,6 +77,7 @@ export const App: React.FC = () => {
   const [activeView, setActiveView] = useState<AppView>('system');
   const [showSidebar, setShowSidebar] = useState(true);
   const [compareSystemId, setCompareSystemId] = useState<string | null>(null);
+  const [studioSystemId, setStudioSystemId] = useState<string>('snes');
   const [clockText, setClockText] = useState<string>(formatClock);
 
   const [artworkSetId, setArtworkSetId] = useState<string>(
@@ -229,6 +232,32 @@ export const App: React.FC = () => {
     [carouselSystems, playScrollSound],
   );
 
+  const handleOpenStudioForSystem = useCallback((systemId: string) => {
+    setStudioSystemId(systemId);
+    setActiveView('studio');
+  }, []);
+
+  const handleAssetsUpdated = useCallback(
+    (nextAssets: ThemeAssetsPayload, savedSystemId?: string) => {
+      const version = Date.now();
+      const customSet = nextAssets.artworkSets.find((s) => s.id === 'artwork-custom');
+      if (customSet) {
+        const versionedFiles: Record<string, string> = {};
+        for (const [key, value] of Object.entries(customSet.files)) {
+          versionedFiles[key] = value.includes('?') ? value : `${value}?v=${version}`;
+        }
+        customSet.files = versionedFiles;
+      }
+      setAssets(nextAssets);
+      if (savedSystemId && customSet) {
+        setArtworkSetId('artwork-custom');
+        const idx = carouselSystems.indexOf(savedSystemId);
+        if (idx !== -1) setActiveIndex(idx);
+      }
+    },
+    [carouselSystems],
+  );
+
   useEffect(() => {
     if (activeView !== 'system' || compareSystemId) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -330,6 +359,7 @@ export const App: React.FC = () => {
               onSelectIndex={handleSelectIndex}
               onOpenMenu={() => setActiveView('menu')}
               onCompareSystem={setCompareSystemId}
+              onOpenStudio={handleOpenStudioForSystem}
               language={activeLanguage}
               fontScale={fontScale}
               showClock={showClock}
@@ -338,6 +368,19 @@ export const App: React.FC = () => {
               showBattery={showBattery}
               batteryLevel={batteryLevel}
               networkStatus={networkStatus}
+            />
+          )}
+
+          {activeView === 'studio' && (
+            <ArtworkStudio
+              assets={assets}
+              initialSystemId={studioSystemId}
+              scheme={activeScheme}
+              onAssetsUpdated={handleAssetsUpdated}
+              onViewInCarousel={(sysId) => {
+                setArtworkSetId('artwork-custom');
+                handlePreviewInCarousel(sysId);
+              }}
             />
           )}
 
@@ -366,6 +409,7 @@ export const App: React.FC = () => {
               onChangeSet={setArtworkSetId}
               onCompareSystem={setCompareSystemId}
               onPreviewInCarousel={handlePreviewInCarousel}
+              onRemakeSystem={handleOpenStudioForSystem}
               scheme={activeScheme}
             />
           )}
@@ -380,7 +424,7 @@ export const App: React.FC = () => {
           )}
         </main>
 
-        {showSidebar && (
+        {showSidebar && activeView !== 'studio' && (
           <ConfigSidebar
             artworkSets={assets.artworkSets}
             artworkSetId={artworkSetId}
@@ -420,6 +464,7 @@ export const App: React.FC = () => {
           setArtworkSetId(setId);
           setActiveView('system');
         }}
+        onRemakeSystem={handleOpenStudioForSystem}
       />
     </div>
   );

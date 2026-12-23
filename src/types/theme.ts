@@ -46,7 +46,404 @@ export type BatteryLevelId = '0' | '25' | '50' | '75' | '100' | 'charging';
 
 export type NetworkStatusId = 'on' | 'wired' | 'off';
 
-export type AppView = 'system' | 'menu' | 'gallery' | 'assets';
+export type AppView = 'system' | 'menu' | 'gallery' | 'studio' | 'assets';
+
+export const ART_STRIP_MASK = {
+  width: 454,
+  height: 1080,
+  topLeft: 113,
+  topRight: 453,
+  bottomRight: 341,
+  bottomLeft: 1,
+  stripWidth: 340,
+  cssClipPath: 'polygon(24.89% 0%, 99.78% 0%, 75.11% 100%, 0.22% 100%)',
+} as const;
+
+export interface StarterRemake {
+  systemId: string;
+  label: string;
+  url: string;
+  accent: string;
+}
+
+export const STARTER_REMAKES: StarterRemake[] = [
+  {
+    systemId: 'snes',
+    label: 'Super Nintendo',
+    url: '/starter-art/console_snes_1798038638978.jpg',
+    accent: '#8b7ae0',
+  },
+  {
+    systemId: 'nes',
+    label: 'NES',
+    url: '/starter-art/console_nes_1798038639842.jpg',
+    accent: '#d64545',
+  },
+  {
+    systemId: 'psx',
+    label: 'PlayStation',
+    url: '/starter-art/console_psx_1798038641396.jpg',
+    accent: '#4ea8de',
+  },
+  {
+    systemId: 'n64',
+    label: 'Nintendo 64',
+    url: '/starter-art/console_n64_1798038640338.jpg',
+    accent: '#38a169',
+  },
+  {
+    systemId: 'gba',
+    label: 'Game Boy Advance',
+    url: '/starter-art/console_gba_1798038640212.jpg',
+    accent: '#7c6ae6',
+  },
+  {
+    systemId: 'dreamcast',
+    label: 'Sega Dreamcast',
+    url: '/starter-art/console_dreamcast_1798038641273.jpg',
+    accent: '#f07c36',
+  },
+  {
+    systemId: 'ps2',
+    label: 'PlayStation 2',
+    url: '/starter-art/console_ps2_1798038877810.jpg',
+    accent: '#3b82f6',
+  },
+  {
+    systemId: 'genesis',
+    label: 'Sega Genesis',
+    url: '/starter-art/console_genesis_1798038876870.jpg',
+    accent: '#d4af37',
+  },
+  {
+    systemId: 'gb',
+    label: 'Game Boy',
+    url: '/starter-art/console_gb_1798038876493.jpg',
+    accent: '#c08446',
+  },
+  {
+    systemId: 'gc',
+    label: 'Nintendo GameCube',
+    url: '/starter-art/console_gc_1798038876980.jpg',
+    accent: '#7e57c2',
+  },
+  {
+    systemId: 'saturn',
+    label: 'Sega Saturn',
+    url: '/starter-art/console_saturn_1798038877312.jpg',
+    accent: '#38bdf8',
+  },
+  {
+    systemId: 'psp',
+    label: 'PlayStation Portable',
+    url: '/starter-art/console_psp_1798038877894.jpg',
+    accent: '#60a5fa',
+  },
+  {
+    systemId: 'famicom',
+    label: 'Famicom',
+    url: '/starter-art/console_famicom_1798039089323.jpg',
+    accent: '#9f2a39',
+  },
+  {
+    systemId: 'fds',
+    label: 'Famicom Disk System',
+    url: '/starter-art/console_fds_1798039090485.jpg',
+    accent: '#eab308',
+  },
+  {
+    systemId: 'sfc',
+    label: 'Super Famicom',
+    url: '/starter-art/console_sfc_1798039090279.jpg',
+    accent: '#ef4444',
+  },
+  {
+    systemId: 'mastersystem',
+    label: 'Master System',
+    url: '/starter-art/console_mastersystem_1798039090876.jpg',
+    accent: '#dc2626',
+  },
+  {
+    systemId: 'megadrive',
+    label: 'Mega Drive',
+    url: '/starter-art/console_megadrive_1798039090423.jpg',
+    accent: '#a855f7',
+  },
+  {
+    systemId: 'segacd',
+    label: 'Sega CD',
+    url: '/starter-art/console_segacd_1798039091878.jpg',
+    accent: '#10b981',
+  },
+  {
+    systemId: 'sega32x',
+    label: 'Sega 32X',
+    url: '/starter-art/console_sega32x_1798039169380.jpg',
+    accent: '#ef4444',
+  },
+  {
+    systemId: 'sg-1000',
+    label: 'Sega SG-1000',
+    url: '/starter-art/console_sg1000_1798039167860.jpg',
+    accent: '#dc2626',
+  },
+  {
+    systemId: 'atari2600',
+    label: 'Atari 2600',
+    url: '/starter-art/console_atari2600_1798039169207.jpg',
+    accent: '#f97316',
+  },
+  {
+    systemId: 'atari5200',
+    label: 'Atari 5200',
+    url: '/starter-art/console_atari5200_1798039170061.jpg',
+    accent: '#94a3b8',
+  },
+  {
+    systemId: 'atari7800',
+    label: 'Atari 7800',
+    url: '/starter-art/console_atari7800_1798039169964.jpg',
+    accent: '#38bdf8',
+  },
+  {
+    systemId: 'neogeo',
+    label: 'SNK Neo Geo',
+    url: '/starter-art/console_neogeo_1798039170246.jpg',
+    accent: '#eab308',
+  },
+  {
+    systemId: 'neogeocd',
+    label: 'Neo Geo CD',
+    url: '/starter-art/console_neogeocd_1798039232886.jpg',
+    accent: '#d4af37',
+  },
+  {
+    systemId: 'pcengine',
+    label: 'PC Engine',
+    url: '/starter-art/console_pcengine_1798039232847.jpg',
+    accent: '#f43f5e',
+  },
+  {
+    systemId: 'pce-cd',
+    label: 'PC Engine CD',
+    url: '/starter-art/console_pcecd_1798039234805.jpg',
+    accent: '#34d399',
+  },
+  {
+    systemId: 'tg16',
+    label: 'TurboGrafx-16',
+    url: '/starter-art/console_tg16_1798039235120.jpg',
+    accent: '#f97316',
+  },
+  {
+    systemId: 'tg-cd',
+    label: 'TurboGrafx-CD',
+    url: '/starter-art/console_tgcd_1798039234287.jpg',
+    accent: '#fb923c',
+  },
+  {
+    systemId: 'intellivision',
+    label: 'Intellivision',
+    url: '/starter-art/console_intellivision_1798039234562.jpg',
+    accent: '#d97706',
+  },
+  {
+    systemId: 'amigacd32',
+    label: 'Amiga CD32',
+    url: '/starter-art/console_amigacd32_1798039302167.jpg',
+    accent: '#22d3ee',
+  },
+  {
+    systemId: 'gbc',
+    label: 'Game Boy Color',
+    url: '/starter-art/console_gbc_1798039302656.jpg',
+    accent: '#a855f7',
+  },
+  {
+    systemId: 'nds',
+    label: 'Nintendo DS',
+    url: '/starter-art/console_nds_1798039303203.jpg',
+    accent: '#38bdf8',
+  },
+  {
+    systemId: 'gamegear',
+    label: 'Sega Game Gear',
+    url: '/starter-art/console_gamegear_1798039303534.jpg',
+    accent: '#ec4899',
+  },
+  {
+    systemId: 'atarilynx',
+    label: 'Atari Lynx',
+    url: '/starter-art/console_atarilynx_1798039303977.jpg',
+    accent: '#f59e0b',
+  },
+  {
+    systemId: 'ngp',
+    label: 'Neo Geo Pocket',
+    url: '/starter-art/console_ngp_1798039304670.jpg',
+    accent: '#60a5fa',
+  },
+  {
+    systemId: 'ngpc',
+    label: 'Neo Geo Pocket Color',
+    url: '/starter-art/console_ngpc_1798039466245.jpg',
+    accent: '#38bdf8',
+  },
+  {
+    systemId: 'wonderswan',
+    label: 'WonderSwan',
+    url: '/starter-art/console_wonderswan_1798039468732.jpg',
+    accent: '#eab308',
+  },
+  {
+    systemId: 'wonderswancolor',
+    label: 'WonderSwan Color',
+    url: '/starter-art/console_wonderswancolor_1798039468793.jpg',
+    accent: '#2dd4bf',
+  },
+  {
+    systemId: 'arcade',
+    label: 'Arcade',
+    url: '/starter-art/console_arcade_1798039470467.jpg',
+    accent: '#e879f9',
+  },
+  {
+    systemId: 'mame',
+    label: 'MAME 2003',
+    url: '/starter-art/console_mame_1798039471272.jpg',
+    accent: '#f59e0b',
+  },
+  {
+    systemId: 'cps1',
+    label: 'Capcom CPS-1',
+    url: '/starter-art/console_cps1_1798039469754.jpg',
+    accent: '#10b981',
+  },
+  {
+    systemId: 'mame2010',
+    label: 'MAME 2010',
+    url: '/starter-art/console_mame2010_1798039557346.jpg',
+    accent: '#ef4444',
+  },
+  {
+    systemId: 'cps2',
+    label: 'Capcom CPS-2',
+    url: '/starter-art/console_cps2_1798039557934.jpg',
+    accent: '#3b82f6',
+  },
+  {
+    systemId: 'cps3',
+    label: 'Capcom CPS-3',
+    url: '/starter-art/console_cps3_1798039559142.jpg',
+    accent: '#06b6d4',
+  },
+  {
+    systemId: 'atomiswave',
+    label: 'Atomiswave',
+    url: '/starter-art/console_atomiswave_1798039558414.jpg',
+    accent: '#f97316',
+  },
+  {
+    systemId: 'amiga',
+    label: 'Commodore Amiga',
+    url: '/starter-art/console_amiga_1798039558761.jpg',
+    accent: '#60a5fa',
+  },
+  {
+    systemId: 'amstradcpc',
+    label: 'Amstrad CPC',
+    url: '/starter-art/console_amstradcpc_1798039558909.jpg',
+    accent: '#22c55e',
+  },
+  {
+    systemId: 'apple2',
+    label: 'Apple II',
+    url: '/starter-art/console_apple2_1798039644721.jpg',
+    accent: '#22c55e',
+  },
+  {
+    systemId: 'atari800',
+    label: 'Atari 800',
+    url: '/starter-art/console_atari800_1798039644753.jpg',
+    accent: '#f59e0b',
+  },
+  {
+    systemId: 'atarist',
+    label: 'Atari ST',
+    url: '/starter-art/console_atarist_1798039647658.jpg',
+    accent: '#94a3b8',
+  },
+  {
+    systemId: 'bbcmicro',
+    label: 'BBC Micro',
+    url: '/starter-art/console_bbcmicro_1798039647523.jpg',
+    accent: '#dc2626',
+  },
+  {
+    systemId: 'c64',
+    label: 'Commodore 64',
+    url: '/starter-art/console_c64_1798039648088.jpg',
+    accent: '#d97706',
+  },
+  {
+    systemId: 'msx',
+    label: 'MSX',
+    url: '/starter-art/console_msx_1798039646705.jpg',
+    accent: '#ef4444',
+  },
+  {
+    systemId: 'msx2',
+    label: 'MSX2',
+    url: '/starter-art/console_msx2_1798039792528.jpg',
+    accent: '#dc2626',
+  },
+  {
+    systemId: 'zxspectrum',
+    label: 'ZX Spectrum',
+    url: '/starter-art/console_zxspectrum_1798039792525.jpg',
+    accent: '#facc15',
+  },
+  {
+    systemId: 'ports',
+    label: 'Ports',
+    url: '/starter-art/console_ports_1798039793514.jpg',
+    accent: '#38bdf8',
+  },
+  {
+    systemId: 'pico8',
+    label: 'PICO-8',
+    url: '/starter-art/console_pico8_1798039793652.jpg',
+    accent: '#f472b6',
+  },
+  {
+    systemId: 'doom',
+    label: 'Doom',
+    url: '/starter-art/console_doom_1798039796214.jpg',
+    accent: '#f97316',
+  },
+  {
+    systemId: 'scummvm',
+    label: 'ScummVM',
+    url: '/starter-art/console_scummvm_1798039794911.jpg',
+    accent: '#10b981',
+  },
+  {
+    systemId: 'kodi',
+    label: 'Kodi',
+    url: '/starter-art/console_kodi_1798039862895.jpg',
+    accent: '#38bdf8',
+  },
+  {
+    systemId: '3ds',
+    label: 'Nintendo 3DS',
+    url: '/starter-art/console_3ds_v2_1798039986510.jpg',
+    accent: '#14b8a6',
+  },
+];
+
+export const STARTER_REMAKE_MAP: Record<string, StarterRemake> = Object.fromEntries(
+  STARTER_REMAKES.map((item) => [item.systemId, item]),
+);
 
 export interface ColorScheme {
   id: ColorSchemeId;
@@ -245,6 +642,7 @@ const SYSTEM_LABELS: Record<string, string> = {
   '3ds': 'Nintendo 3DS',
   amiga: 'Commodore Amiga',
   amstradcpc: 'Amstrad CPC',
+  apple2: 'Apple II',
   arcade: 'Arcade',
   atari2600: 'Atari 2600',
   atari5200: 'Atari 5200',
@@ -271,6 +669,7 @@ const SYSTEM_LABELS: Record<string, string> = {
   'auto-shooter': 'Shooter',
   'auto-sports': 'Sports',
   'auto-strategy': 'Strategy',
+  bbcmicro: 'BBC Micro',
   c64: 'Commodore 64',
   colecovision: 'ColecoVision',
   completed: 'Completed',

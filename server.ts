@@ -8,10 +8,15 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = __dirname;
 const INC_DIR = path.join(ROOT_DIR, '_inc');
+const CUSTOM_ART_DIR = path.join(INC_DIR, 'systems', 'artwork-custom');
+const STARTER_ART_DIR = path.join(ROOT_DIR, 'src', 'assets', 'images');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const PORT = Number(process.env.PORT || 3000);
 const HOST = '0.0.0.0';
 const IS_PROD = process.env.NODE_ENV === 'production';
+const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const SYSTEM_ID_REGEX = /^(_default|[a-z0-9][a-z0-9_-]{0,48})$/;
+const MAX_ARTWORK_BYTES = 8 * 1024 * 1024;
 
 type ArtworkSetInfo = {
   id: string;
@@ -46,6 +51,7 @@ type ThemeAssetsResponse = {
 };
 
 const SET_LABELS: Record<string, string> = {
+  'artwork-custom': 'Custom',
   'artwork-default': 'Default',
   'artwork-nintendont': 'Nintendont',
   'artwork-circuit': 'Circuit',
@@ -93,6 +99,7 @@ function scanThemeAssets(): ThemeAssetsResponse {
       .map((entry) => entry.name)
       .sort((a, b) => {
         const order = [
+          'artwork-custom',
           'artwork-default',
           'artwork-nintendont',
           'artwork-circuit',
@@ -238,6 +245,14 @@ async function startServer(): Promise<void> {
     }),
   );
 
+  app.use(
+    '/starter-art',
+    express.static(STARTER_ART_DIR, {
+      maxAge: '1h',
+      fallthrough: true,
+    }),
+  );
+
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ ok: true });
   });
@@ -249,6 +264,90 @@ async function startServer(): Promise<void> {
     } catch (err) {
       console.error('Failed to scan theme assets:', err);
       res.status(500).json({ error: 'Failed to scan theme assets' });
+    }
+  });
+
+  app.post(
+    '/api/custom-artwork/:systemId',
+    express.json({ limit: '12mb' }),
+    (req: Request, res: Response) => {
+      const rawId = req.params.systemId;
+      const systemId = typeof rawId === 'string' ? rawId.trim().toLowerCase() : '';
+      if (!SYSTEM_ID_REGEX.test(systemId)) {
+        res.status(400).json({ error: 'Invalid system ID.' });
+        return;
+      }
+
+      const body = req.body as { dataUrl?: unknown } | undefined;
+      const dataUrl = typeof body?.dataUrl === 'string' ? body.dataUrl : '';
+      const prefix = 'data:image/png;base64,';
+      if (!dataUrl.startsWith(prefix)) {
+        res.status(400).json({ error: 'Expected a base64 PNG data URL.' });
+        return;
+      }
+
+      const pngBuffer = Buffer.from(dataUrl.slice(prefix.length), 'base64');
+      if (pngBuffer.length === 0 || pngBuffer.length > MAX_ARTWORK_BYTES) {
+        res.status(400).json({ error: 'PNG file size must be between 1 byte and 8 MB.' });
+        return;
+      }
+
+      if (pngBuffer.length < PNG_MAGIC.length || !pngBuffer.subarray(0, 8).equals(PNG_MAGIC)) {
+        res.status(400).json({ error: 'Invalid PNG signature.' });
+        return;
+      }
+
+      try {
+        fs.mkdirSync(CUSTOM_ART_DIR, { recursive: true });
+        const resolvedBase = path.resolve(CUSTOM_ART_DIR);
+        const targetPath = path.resolve(CUSTOM_ART_DIR, `${systemId}.png`);
+        if (!targetPath.startsWith(`${resolvedBase}${path.sep}`)) {
+          res.status(400).json({ error: 'Invalid target path.' });
+          return;
+        }
+        fs.writeFileSync(targetPath, pngBuffer);
+        cachedAssets = null;
+        const url = `/_inc/systems/artwork-custom/${encodeURIComponent(systemId)}.png?v=${Date.now()}`;
+        res.status(201).json({
+          ok: true,
+          systemId,
+          url,
+          assets: getAssets(true),
+        });
+      } catch (err) {
+        console.error('Failed to save custom artwork:', err);
+        res.status(500).json({ error: 'Failed to save custom artwork.' });
+      }
+    },
+  );
+
+  app.delete('/api/custom-artwork/:systemId', (req: Request, res: Response) => {
+    const rawId = req.params.systemId;
+    const systemId = typeof rawId === 'string' ? rawId.trim().toLowerCase() : '';
+    if (!SYSTEM_ID_REGEX.test(systemId)) {
+      res.status(400).json({ error: 'Invalid system ID.' });
+      return;
+    }
+
+    try {
+      const resolvedBase = path.resolve(CUSTOM_ART_DIR);
+      const targetPath = path.resolve(CUSTOM_ART_DIR, `${systemId}.png`);
+      if (!targetPath.startsWith(`${resolvedBase}${path.sep}`)) {
+        res.status(400).json({ error: 'Invalid target path.' });
+        return;
+      }
+      if (fs.existsSync(targetPath)) {
+        fs.unlinkSync(targetPath);
+      }
+      cachedAssets = null;
+      res.json({
+        ok: true,
+        systemId,
+        assets: getAssets(true),
+      });
+    } catch (err) {
+      console.error('Failed to delete custom artwork:', err);
+      res.status(500).json({ error: 'Failed to delete custom artwork.' });
     }
   });
 

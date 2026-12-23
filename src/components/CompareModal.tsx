@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { X, Sparkles } from 'lucide-react';
 import type { ArtworkSetInfo, ColorScheme } from '../types/theme';
 import { formatSystemName, resolveArtworkUrl } from '../types/theme';
 
@@ -9,6 +9,7 @@ interface CompareModalProps {
   scheme: ColorScheme;
   onClose: () => void;
   onUseSet: (setId: string) => void;
+  onRemakeSystem?: (systemId: string) => void;
 }
 
 export const CompareModal: React.FC<CompareModalProps> = ({
@@ -17,6 +18,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
   scheme,
   onClose,
   onUseSet,
+  onRemakeSystem,
 }) => {
   useEffect(() => {
     if (!systemId) return;
@@ -48,14 +50,29 @@ export const CompareModal: React.FC<CompareModalProps> = ({
               Side-by-side comparison for “{systemId}” across {artworkSets.length} artwork sets
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close comparison"
-            className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 cursor-pointer"
-          >
-            <X className="h-5 w-5" />
-          </button>
+          <div className="flex items-center gap-2">
+            {onRemakeSystem && (
+              <button
+                type="button"
+                onClick={() => {
+                  onRemakeSystem(systemId);
+                  onClose();
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-colors cursor-pointer"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Refazer no Studio
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close comparison"
+              className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 cursor-pointer"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
         {/* Comparison Grid */}

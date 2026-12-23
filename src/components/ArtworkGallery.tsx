@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Search, Layers } from 'lucide-react';
+import { Search, Layers, Sparkles } from 'lucide-react';
 import type { ArtworkSetInfo, ColorScheme } from '../types/theme';
 import { formatSystemName } from '../types/theme';
 
@@ -9,6 +9,7 @@ interface ArtworkGalleryProps {
   onChangeSet: (setId: string) => void;
   onCompareSystem: (systemId: string) => void;
   onPreviewInCarousel: (systemId: string) => void;
+  onRemakeSystem: (systemId: string) => void;
   scheme: ColorScheme;
 }
 
@@ -20,6 +21,7 @@ export const ArtworkGallery: React.FC<ArtworkGalleryProps> = ({
   onChangeSet,
   onCompareSystem,
   onPreviewInCarousel,
+  onRemakeSystem,
   scheme,
 }) => {
   const [query, setQuery] = useState('');
@@ -162,16 +164,27 @@ export const ArtworkGallery: React.FC<ArtworkGalleryProps> = ({
                     </div>
                     <div className="text-[10px] font-mono text-zinc-500 truncate">{sysId}</div>
                   </div>
-                  {sysId !== '_default' && (
+                  <div className="shrink-0 flex items-center gap-1">
                     <button
                       type="button"
-                      onClick={() => onPreviewInCarousel(sysId)}
-                      className="shrink-0 text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-zinc-200 cursor-pointer"
-                      title="Open in System View"
+                      onClick={() => onRemakeSystem(sysId)}
+                      className="p-1 rounded bg-white/10 hover:bg-white/20 text-amber-200 cursor-pointer"
+                      title="Refazer no Artwork Studio"
+                      aria-label={`Refazer ${sysId}`}
                     >
-                      View
+                      <Sparkles className="h-3 w-3" />
                     </button>
-                  )}
+                    {sysId !== '_default' && (
+                      <button
+                        type="button"
+                        onClick={() => onPreviewInCarousel(sysId)}
+                        className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-zinc-200 cursor-pointer"
+                        title="Open in System View"
+                      >
+                        View
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}
