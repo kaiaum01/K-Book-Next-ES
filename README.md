@@ -1,149 +1,86 @@
-# K-Book-Next-ES for EmulationStation
-A simple theme based on the style of a coffee table book for distributions that use this fork of [EmulationStation](https://github.com/batocera-linux/batocera-emulationstation).  Specifically [Batocera](https://batocera.org/) (v40 and above), [Knulli](https://www.knulli.org/), [RockNIX](https://rocknix.org/) and [RetroBat](https://www.retrobat.org/)
+# K-Book-Next-ES
 
-## Preview
-| ![system view](https://github.com/anthonycaccese/art-book-next-es/assets/1454947/c0252388-2268-444c-ae3d-07f15b87a98c) | ![menu](https://github.com/anthonycaccese/art-book-next-es/assets/1454947/39653703-f6e8-4940-98fc-66ce1c5af271) |
-| -- | -- |
-| ![gamelist-view-1](https://github.com/anthonycaccese/art-book-next-es/assets/1454947/e8251f3c-f033-43ed-8b55-f3a93c28131a) | ![gamelist-view-2](https://github.com/anthonycaccese/art-book-next-es/assets/1454947/fadfba3e-54a4-48e2-a11c-39c52797dc56) |
+Tema para EmulationStation com um editor local para criar artes de consoles, testar combinações de cores e fontes e conferir o resultado em telas de diferentes proporções.
 
-## Theme Configuration
+<p align="center">
+  <img src="src/assets/images/console_snes_1798038638978.jpg" width="23%" alt="Super Nintendo">
+  <img src="src/assets/images/console_psx_1798038641396.jpg" width="23%" alt="PlayStation">
+  <img src="src/assets/images/console_gba_1798038640212.jpg" width="23%" alt="Game Boy Advance">
+  <img src="src/assets/images/console_dreamcast_1798038641273.jpg" width="23%" alt="Dreamcast">
+</p>
 
-The following options can be changed directly from the main menu under `User Interface Settings > Theme Configuration`
+<p align="center"><em>Quatro das 75 imagens de origem da galeria, antes do recorte diagonal.</em></p>
 
-| Setting | Description | Options |
-| -- | -- | -- |
-| Distribution | Used to define which folder to look in for Theme Customization files. | `Batocera/Knulli`, `RockNIX`, `RetroBat` |
-| Aspect Ratio | Enables you to select the correct aspect ratio for your screen.  This will automatically set itself so you should not need to change it but if the theme layout looks odd or spacing looks incorrect you can use this setting to make sure the aspect ratio matches your screen. | `16:9`, `16:10`, `4:3`, `3:2`, `1:1` |
-| System Artwork | Defines the set of artwork that is displayed on the system view | `Default`, `Noir`, `Custom`, `Custom (Fullscreen)` |
-| System Logos | Defines the logo set used on all views | `Default`, `Custom` |
-| Game Artwork | Defines the type of artwork used to represent a game. These are sourced from the the selections you make in the scraper menu. Image will display the image you selected to scrape for `Image Source`.  Image (Cropped) will display that same image zoomed in to fill the screen.  Boxart will display the image you selected to scrape for `Box Source` | `Image`, `Image (Cropped)`, `Boxart`, `Logo` |
-| Game Metadata | Sets if metadata (e.g. description, release date, etc...) should be displayed for a game | `On`, `Off` |
-| Fonts | Define the fonts used throughout the theme. | `Default`, `Custom` |
-| Font Size | Set the size for text elements throughout the theme. | `Default`, `Small`, `Large`, `Extra Large` |
-| Color Scheme | Sets the color scheme that is used for the theme.  There is a set of prebuilt color schemes that you can select and an option to supply your custom color scheme (selected by choosing `custom`). You can see details on customizations below under [Theme Customizations](#theme-customizations). | `Default`, `Light`, `Steam OS`, `SNES`, `Famicom`, `OLED`, `Custom` |
-| Splash Screen | Toggles an optional custom splash screen which will be displayed when EmulationStation is loading and/or scanning for ROMs. | `Default`, `Custom` |
+[Instalar o tema](#instalar-o-tema) · [Abrir o Studio](#abrir-o-studio) · [Criar uma arte](#criar-uma-arte) · [Resolver problemas](#resolver-problemas)
 
-### Additional UI Settings 
+## Instalar o tema
 
-The following EmulationStation settings can also be changed and will update the look of the theme accordingly:
-* `User Interface Settings > Show Clock` - This will allow you to turn the system clock on or off
-* `User Interface Settings > On-Screen Help` - This will turn the display of EmulationStation's help system on or off (the theme's layout will automatically adapt to the available space)
-* `User Interface Settings > Show Battery Status` - This will allow you to change what is displayed for the battery status.
+O [tema XML](theme.xml) foi desenvolvido para a família Batocera do EmulationStation, incluindo Batocera 40+, Knulli, ROCKNIX e RetroBat. **A compatibilidade com dArkOS no R36S ainda precisa de teste no aparelho.** Para simular a tela do R36S no Studio, selecione **4:3**.
 
-## Theme Customizations
+1. No GitHub, escolha **Code → Download ZIP** e extraia o arquivo no computador.
+2. Crie a pasta `K-Book-Next-ES` no diretório de temas da sua distribuição. Copie para ela os arquivos XML da raiz, `collections.info`, `_inc/` e `resources/`. Confira se o caminho final é `K-Book-Next-ES/theme.xml`.
+3. Reinicie o EmulationStation, abra as configurações de interface e escolha **K-Book-Next-ES** como tema.
+4. Em **Theme Configuration**, confira **Distribution** e **Aspect Ratio**. Para começar com as artes incluídas no repositório, escolha **System Artwork → Outline**. A opção **Default** ainda aponta para uma pasta ausente nesta versão.
 
-K-Book-Next-ES allows customizations to system artwork and color schemes without the need to edit the source XML.  This enables you to change the look of the theme and still retain your changes when the theme is updated.
+O ZIP do código contém as 75 imagens de origem em [src/assets/images](src/assets/images). Para usar os recortes da galeria no console, siga as etapas abaixo.
 
-### Start Here
-- Make sure the `Distribution` setting is set to the correct value for your current OS (e.g. Batocera/Knulli or RetroBat)
-- This value determines the folder where you will add your customizations
-    - Batocera/Knulli = `/userdata/theme-customizations/art-book-next/`
-    - RockNIX = `/roms/_userdata/theme-customizations/art-book-next/`
-    - Retrobat = `C:\RetroBat\emulationstation\.emulationstation\theme-customizations\art-book-next\`
-- Create the folders that match your distribution and then move on to the options below...
+## Abrir o Studio
 
-### Background Art
+Com Node.js e npm instalados, abra o terminal na pasta que contém [package.json](package.json) e execute
 
-The artwork used on the system view can be customized with your own images.
+```sh
+npm install
+npm run dev
+```
 
-#### For angled artwork:
+Acesse [localhost:3000](http://localhost:3000). Se definir a variável `PORT`, use a porta escolhida. O [servidor](server.ts) permite salvar e excluir artes e escuta em todas as interfaces de rede. Use-o em uma rede de confiança.
 
-* Create your custom artwork using one of the masks i've supplied in this theme's resources directory [here](https://github.com/anthonycaccese/art-book-next-es/tree/main/resources/customizations). I've included a set of masks that should work in all major image editing programs.
-* Export your final images as transparent pngs
-* Create a folder in the path you created above called `artwork`
-* Upload your images to that folder
-* They can be named:
-    * `_default.png`
-    * `${system.theme}.png`
-    * The theme will look them them up in that order. If a given image is not found in your folder then the the images from the theme will be used as a fallback.  This allows you to customize only the images you want and still have images displayed for all systems.
-    * `_default.png` can be used for creating a single image that is used for all systems OR a fallback for systems that you did not create a custom image for (if you don't want to use the fallback that already exists in the theme)
-    * `${system.theme}.png` should be named for the system you are looking to override. For example if you wanted to override the artwork for `snes` you would create an image called `snes.png` in the artwork folder.
-* Once your images are in place you turn on custom images by changing the `System Artwork` setting to `Custom`
+| Recurso do Studio | O que você pode testar |
+| --- | --- |
+| Galeria | 75 imagens de sistemas e coleções, incluindo Favoritos e Todos os jogos |
+| Cores | 14 paletas, entre elas Game Boy, Night City, CRT Amber, Nord Frost e Outrun |
+| Tipografia | 8 combinações de fontes e 4 tamanhos de texto |
+| Tela | 16:9, 16:10, 4:3, 3:2 e 1:1 |
+| Barra de status | Simulação de rede, bateria e Bluetooth |
 
-#### For fullscreen artwork:
+As opções da prévia podem diferir das disponíveis no EmulationStation. O indicador Bluetooth do Studio simula o estado escolhido na tela.
 
-* Create a folder in the path you created above called `artwork-fullscreen`
-* Upload your images to that folder
-* They can be named:
-    * `_default.png`
-    * `_default.jpg`
-    * `${system.theme}.png`
-    * `${system.theme}.jpg`
-    * The theme will look them them up in that order.
-    * `_default.png/jpg` can be used for creating a single image that is used for all systems OR a fallback for systems that you did not create a custom image for (if you don't want to use the fallback that already exists in the theme)
-    * `${system.theme}.png/jpg` should be named for the system you are looking to override. For example if you wanted to override the artwork for `snes` you would create an image called `snes.png` or `snes.jpg` in the artwork folder.
-* Once your images are in place you turn on custom images by changing the `System Artwork` setting to `Custom (Fullscreen)`
+## Criar uma arte
 
-> If you create a set of images that you would like to share with the community please let me know about it [here](https://retropie.org.uk/forum/topic/33010/theme-art-book-next)
+1. Escolha o sistema na galeria e abra o editor. Para testar com o Super Nintendo, use o identificador `snes`.
+2. Escolha uma imagem da galeria ou envie um PNG, JPG ou WebP. Ajuste o enquadramento, o zoom e as cores dentro da máscara diagonal.
+3. Clique em **Baixar PNG** para obter um recorte transparente de **454 × 1080 pixels**, ou em **Salvar no tema** para gravar `_inc/systems/artwork-custom/snes.png` no computador.
+4. Para gerar o conjunto completo, clique em **Aplicar 75 novos ao Custom**. Faça uma cópia das artes personalizadas antes de executar essa ação. Arquivos com os mesmos identificadores serão substituídos.
 
-### Splash Screen
+### Levar os recortes ao console
 
-* Upload your image to the folder you created above
-* It can be named:
-    * `splash.png`
-    * `splash.jpg`
-* One your image is in place you turn on your splash screen by changing `Splash Screen` to `Custom`
+O Studio salva os PNGs em [artwork-custom](_inc/systems/artwork-custom). O XML da raiz procura as personalizações em outro diretório. Copie os PNGs gerados para a pasta da sua distribuição e selecione **System Artwork → Custom**.
 
-### Color Schemes
+| Distribuição | Pasta de destino |
+| --- | --- |
+| Batocera ou Knulli | `/userdata/theme-customizations/art-book-next/artwork/` |
+| ROCKNIX | `~/roms/_userdata/theme-customizations/art-book-next/artwork/` |
+| RetroBat | `C:\RetroBat\emulationstation\.emulationstation\theme-customizations\art-book-next\artwork\` |
 
-You can create your own custom color scheme to use for the theme
+Mantenha o nome `art-book-next` nesse caminho. Ele é usado pela variável `themeCustomizationsPath` do XML. Para uma imagem de reserva, salve um PNG com o nome `_default.png` na mesma pasta.
 
-* Download this template: https://github.com/anthonycaccese/art-book-next-es/blob/main/resources/customizations/colors.xml
-* Upload it in the path you created above and make sure its called `colors.xml`
-* Change any values in the template to the colors you prefer.
-* I tried to make the values as self explanatory as possible but if you have questions regarding which property does what please don't hesitate to ask.
-* After your colors are defined; in theme configuration change `Color Scheme` to `Custom`
+## Resolver problemas
 
-### Logos
+- **O tema não aparece** — confira se há uma pasta extra entre `K-Book-Next-ES` e `theme.xml`.
+- **A arte de um sistema não aparece** — confira o identificador de tema no EmulationStation, inclusive maiúsculas e minúsculas. O nome do PNG deve corresponder a esse identificador.
+- **A tela ficou incompleta após exportar** — restaure o [theme.xml da raiz](theme.xml). O botão **Exportar theme.xml** gera uma configuração parcial do Studio. Guarde a exportação separadamente para preservar os layouts de sistema, lista de jogos e menu.
 
-System logos can be customized by adding your own images
+## Desenvolvimento
 
-* Create a folder in the path you created above called `logos`
-* Upload your images to that folder
-* They can be named:
-    * `${system.theme}.svg`
-    * `${system.theme}.png`
-    * The theme will look them them up in that order. If a given image is not found in your folder then the the images from the theme will be used as a fallback.  This allows you to customize only the images you want and still have images displayed for all systems.
-    * `${system.theme}.svg/png` should be named for the system you are looking to override. For example if you wanted to override the logo for `snes` you would create an image called `snes.svg` or `snes.png` in the logos folder.
-* Once your images are in place you turn on custom images by changing the `System Logos` setting to `Custom`
+Use `npm run lint` para conferir os tipos e `npm run build` para gerar a versão de produção da interface. Os [presets e sistemas](src/types/theme.ts), o [renderizador de artes](src/utils/artworkRenderer.ts) e o [exportador XML](src/utils/themeXml.ts) ficam separados dos layouts `aspect-ratio-*.xml`.
 
-### Fonts
+## Créditos e licença
 
-You can supply your own fonts for each of the font types defined in the theme
+O K-Book-Next-ES deriva do [Art Book Next de Anthony Caccese](https://github.com/anthonycaccese/art-book-next-es). O tema mantém a licença [Creative Commons BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/). Ao redistribuir adaptações, preserve os créditos, use a mesma licença e respeite a restrição de uso não comercial.
 
-* There are 4 font types:
-    * Bold: Used for the Clock, Battery, Gamelist, Game Count, Game Release Date, Game Play Time, Game Playcount, Menu Items
-    * Regular: Used for Game Description, Menu Groups
-    * Light: Used for Menu Footer
-    * Logo: Used for System Names if a logo image does not exist
-* Download this template: https://github.com/anthonycaccese/art-book-next-es/blob/main/resources/customizations/fonts.xml
-* Upload it in the path you created above and make sure its called `fonts.xml`
-* Create a sub folder in that same path called `/fonts` and upload your custom font for each type into it
-* Add the filename for each font into the `fonts.xml` file 
-* Once your fonts are in place you turn on custom fonts by changing the `Fonts` setting to `Custom`
-
-## **Additional Notes**
-
-### Media Scraping:
-
-* To make game artwork look as good as possible the recommneded settings for the built-in scraper are:
-    * Image Source = `Screenshot`
-    * Box Source = `Box 2D`
-    * Logo Source = `Wheel`
-
-### Versions for other ES forks:
-* If you use ES-DE... then the ES-DE version [here](https://github.com/anthonycaccese/art-book-next-es-de) will work out of the box with that distribution.  When used with ES-DE the theme comes with additional support for navigation sound sets.
-
-### **Acknowledgments**
-* Most system logos were sourced and modified from the excellent work done by Dan Patrick [here](https://archive.org/details/console-logos-professionally-redrawn-plus-official-versions).  I modified each to be compatible with EmulationStation's current SVG support.
-* ChangaOne font is by [Eduardo Tunni](https://www.fontsquirrel.com/fonts/changa)
-* Auto-Collection Genre background art created by [@nautipuss](https://github.com/nautipuss)
-* Metadata Icons sourced from [FontAwesome](https://fontawesome.com/search?o=r&m=free)
-* The `Noir` System Artwork set was created and provided by [tenlevels](https://www.reddit.com/user/tenlevels/) with help from f8less and inspired by the artwork from the Epic Noir theme by chicuelo
-* Thank you to [GenoCL](https://genocl.carrd.co/) for the idea of the multi-artwork system view.  It got me to think about ES themes in a different way when building it out and it came out awesome.
-
-## **License**
-Creative Commons CC-BY-NC-SA - https://creativecommons.org/licenses/by-nc-sa/2.0/
-You are free to share and adapt this theme as long as you provide attribution back to me (and the above credits) as well share any updates you make under the same license terms.
-
-Thank you for taking a look at this 😄
+- [Dan Patrick](https://archive.org/details/console-logos-professionally-redrawn-plus-official-versions) — base da maioria dos logos de sistemas.
+- [Eduardo Tunni](https://www.fontsquirrel.com/fonts/changa) — fonte Changa One.
+- [NautiPuss](https://github.com/nautipuss) — artes de gêneros das coleções automáticas.
+- [Font Awesome](https://fontawesome.com/search?o=r&m=free) — ícones de metadados.
+- [tenlevels](https://www.reddit.com/user/tenlevels/) e f8less — conjunto Noir, inspirado no Epic Noir de chicuelo.
+- [GenoCL](https://genocl.carrd.co/) — ideia de exibir várias artes na seleção de sistemas.
