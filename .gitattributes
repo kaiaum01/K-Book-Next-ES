@@ -1,0 +1,8 @@
+* -text
+*.xml text eol=lf
+*.md text eol=lf
+*.ttf binary
+*.otf binary
+*.png binary
+*.wav binary
+.gitattributes export-ignore

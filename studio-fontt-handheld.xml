@@ -1,0 +1,9 @@
+<theme>
+   <variables>
+      <titleFont>./_inc/fonts/Fredoka-Bold.ttf</titleFont>
+      <fontLogo>./_inc/fonts/Fredoka-Bold.ttf</fontLogo>
+      <fontBold>./_inc/fonts/Nunito-Bold.ttf</fontBold>
+      <fontLight>./_inc/fonts/Nunito-Regular.ttf</fontLight>
+      <fontRegular>./_inc/fonts/Nunito-Regular.ttf</fontRegular>
+   </variables>
+</theme>

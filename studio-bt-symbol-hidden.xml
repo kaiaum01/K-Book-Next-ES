@@ -1,0 +1,6 @@
+<theme>
+   <variables>
+      <btPath>./_inc/images/network-icon-bluetooth.svg</btPath>
+      <btTint>ffffff00</btTint>
+   </variables>
+</theme>

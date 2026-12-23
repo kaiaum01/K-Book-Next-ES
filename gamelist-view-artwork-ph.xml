@@ -1,0 +1,7 @@
+<theme>
+   <view name="detailed">
+      <image name="md_image"><visible>true</visible></image>
+      <image name="md_marquee"><visible>true</visible></image>
+
+   </view>
+</theme>

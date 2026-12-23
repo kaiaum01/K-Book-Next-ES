@@ -1,0 +1,9 @@
+<theme>
+   <variables>
+      <titleFont>./_inc/fonts/Orbitron-Bold.ttf</titleFont>
+      <fontLogo>./_inc/fonts/Orbitron-Bold.ttf</fontLogo>
+      <fontBold>./_inc/fonts/Rajdhani-Bold.ttf</fontBold>
+      <fontLight>./_inc/fonts/Rajdhani-Medium.ttf</fontLight>
+      <fontRegular>./_inc/fonts/Rajdhani-Medium.ttf</fontRegular>
+   </variables>
+</theme>

@@ -1,0 +1,33 @@
+<theme>
+   <variables>
+      <backgroundColor>0e0b16</backgroundColor>
+      <systemBackgroundColor>0e0b16</systemBackgroundColor>
+      <systemCarouselBackgroundColor>09060f</systemCarouselBackgroundColor>
+      <systemArtColor>ffffff</systemArtColor>
+      <systemArtSaturation>1</systemArtSaturation>
+      <systemArtFade>00000044</systemArtFade>
+      <systemMaskColor>09060f</systemMaskColor>
+      <systemLogoColor>ffffff</systemLogoColor>
+      <gamelistListTextlistBackgroundColor>0e0b16</gamelistListTextlistBackgroundColor>
+      <gamelistListLogoColor>f8eefc</gamelistListLogoColor>
+      <gamelistListTextlistSelectedColor>ffffff</gamelistListTextlistSelectedColor>
+      <gamelistListTextlistUnselectedColor>f8eefc</gamelistListTextlistUnselectedColor>
+      <gamelistListMetadataBackgroundColor>161024</gamelistListMetadataBackgroundColor>
+      <gamelistListMetadataColor>a493ba</gamelistListMetadataColor>
+      <gamelistListMetadataIconColor>00f0ff</gamelistListMetadataIconColor>
+      <gamelistListDescriptionColor>f8eefc</gamelistListDescriptionColor>
+      <gamelistListRatingColor>00f0ff</gamelistListRatingColor>
+      <helpBackgroundColor>161024</helpBackgroundColor>
+      <helpTextColor>f8eefc</helpTextColor>
+      <helpIconColor>00f0ff</helpIconColor>
+      <menuBackgroundColor>1e1532</menuBackgroundColor>
+      <statusBarBackgroundColor>1e1532</statusBarBackgroundColor>
+      <statusBarIconColor>ffffff</statusBarIconColor>
+      <listSelector>ff2e97</listSelector>
+      <menuPrimary>f8eefc</menuPrimary>
+      <menuSecondary>f8eefc</menuSecondary>
+      <menuLine>a493ba55</menuLine>
+      <menuHighlight>ffffff</menuHighlight>
+      <menuSelection>ff2e97</menuSelection>
+   </variables>
+</theme>

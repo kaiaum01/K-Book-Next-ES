@@ -1,0 +1,9 @@
+<theme>
+   <variables>
+      <titleFont>./_inc/fonts/SpaceGrotesk-Bold.ttf</titleFont>
+      <fontLogo>./_inc/fonts/SpaceGrotesk-Bold.ttf</fontLogo>
+      <fontBold>./_inc/fonts/Inter-Bold.ttf</fontBold>
+      <fontLight>./_inc/fonts/Inter-Regular.ttf</fontLight>
+      <fontRegular>./_inc/fonts/Inter-Regular.ttf</fontRegular>
+   </variables>
+</theme>

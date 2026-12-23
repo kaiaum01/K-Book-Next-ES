@@ -1,0 +1,10 @@
+<theme>
+   <variables>
+      <titleFont>./_inc/fonts/PressStart2P-Regular.ttf</titleFont>
+      <fontLogo>./_inc/fonts/PressStart2P-Regular.ttf</fontLogo>
+      <fontBold>./_inc/fonts/JetBrainsMono-Bold.ttf</fontBold>
+      <fontLight>./_inc/fonts/JetBrainsMono-Regular.ttf</fontLight>
+      <fontRegular>./_inc/fonts/JetBrainsMono-Regular.ttf</fontRegular>
+   </variables>
+   <view name="menu"><menuText name="menutitle"><fontSize>0.026</fontSize></menuText></view>
+</theme>

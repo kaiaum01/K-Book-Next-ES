@@ -1,0 +1,5 @@
+<theme>
+   <view name="basic,detailed,video"><textlist name="gamelist"><fontSize>0.043</fontSize><lineSpacing>1.5125</lineSpacing></textlist></view>
+   <view name="detailed,video"><text name="md_description"><fontSize>0.034</fontSize><lineSpacing>1.2</lineSpacing></text></view>
+   <view name="menu"><menuText name="menutitle"><fontSize>0.049</fontSize></menuText><menuText name="menutext"><fontSize>0.041</fontSize></menuText></view>
+</theme>

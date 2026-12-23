@@ -1,0 +1,9 @@
+<theme>
+   <variables>
+      <titleFont>./_inc/fonts/BebasNeue-Regular.ttf</titleFont>
+      <fontLogo>./_inc/fonts/BebasNeue-Regular.ttf</fontLogo>
+      <fontBold>./_inc/fonts/Barlow-Bold.ttf</fontBold>
+      <fontLight>./_inc/fonts/Barlow-Regular.ttf</fontLight>
+      <fontRegular>./_inc/fonts/Barlow-Regular.ttf</fontRegular>
+   </variables>
+</theme>

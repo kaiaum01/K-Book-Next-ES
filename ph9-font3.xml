@@ -1,0 +1,9 @@
+<theme>
+   <variables>
+      <fontBold>./_inc/fonts/Oxygen-Bold.ttf</fontBold>
+      <fontLight>./_inc/fonts/Oxygen-Light.ttf</fontLight>
+      <fontRegular>./_inc/fonts/Oxygen-Regular.ttf</fontRegular>
+      <titleFont>./_inc/fonts/Oxygen-Bold.ttf</titleFont>
+      <fontLogo>./_inc/fonts/ChangaOne-Italic.ttf</fontLogo>
+   </variables>
+</theme>
