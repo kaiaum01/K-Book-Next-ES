@@ -21,11 +21,7 @@ import type {
 import { downloadTextFile, generateThemeXml } from '../utils/themeXml';
 
 interface ConfigSidebarProps {
-  artworkSets: ArtworkSetInfo[];
-  artworkSetId: string;
-  onChangeArtworkSet: (id: string) => void;
-  fallbackArtworkSetId: string;
-  onChangeFallbackArtworkSet: (id: string) => void;
+  artworkSet: ArtworkSetInfo | undefined;
   colorSchemeId: ColorSchemeId;
   onChangeColorScheme: (id: ColorSchemeId) => void;
   aspectRatio: AspectRatioId;
@@ -67,11 +63,7 @@ const NETWORK_STATES: Array<{ id: NetworkStatusId; label: string }> = [
 ];
 
 export const ConfigSidebar: React.FC<ConfigSidebarProps> = ({
-  artworkSets,
-  artworkSetId,
-  onChangeArtworkSet,
-  fallbackArtworkSetId,
-  onChangeFallbackArtworkSet,
+  artworkSet,
   colorSchemeId,
   onChangeColorScheme,
   aspectRatio,
@@ -101,12 +93,11 @@ export const ConfigSidebar: React.FC<ConfigSidebarProps> = ({
   onToggleSound,
 }) => {
   const [exportedXml, setExportedXml] = useState(false);
+  const artworkCount = artworkSet?.count ?? 0;
 
   const handleExportXml = () => {
     const xml = generateThemeXml({
-      artworkSets,
-      selectedArtworkSetId: artworkSetId,
-      fallbackArtworkSetId,
+      artworkCount,
       colorSchemeId,
       fontFamilyId,
       fontSize,
@@ -134,80 +125,21 @@ export const ConfigSidebar: React.FC<ConfigSidebarProps> = ({
         </button>
       </div>
 
-      {/* System Artwork */}
+      {/* Unified Theme Artwork */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between">
-          <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-            System Artwork
-          </label>
-          <span className="text-[10px] font-mono text-zinc-500">
-            {artworkSets.length} tipos
+        <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+          System Artwork
+        </label>
+        <div className="flex items-center justify-between px-3 py-2 rounded bg-white/5 border border-white/10">
+          <div className="min-w-0">
+            <div className="text-xs font-semibold text-white truncate">K-Book-Next-ES</div>
+            <div className="text-[10px] text-emerald-300 font-medium">
+              Somente artes geradas
+            </div>
+          </div>
+          <span className="font-mono text-xs font-bold text-zinc-200 shrink-0">
+            {artworkCount}
           </span>
-        </div>
-        <div className="grid grid-cols-1 gap-1.5">
-          {artworkSets.map((set) => {
-            const active = set.id === artworkSetId;
-            const isCustom = set.id === 'artwork-custom';
-            return (
-              <button
-                key={set.id}
-                type="button"
-                onClick={() => onChangeArtworkSet(set.id)}
-                className="flex items-center justify-between gap-2 px-3 py-1.5 rounded text-xs font-medium transition-colors cursor-pointer"
-                style={{
-                  backgroundColor: active ? '#f5f5f5' : 'rgba(255,255,255,0.05)',
-                  color: active ? '#111111' : '#d4d4d8',
-                }}
-              >
-                <span className="flex items-center gap-1.5 min-w-0">
-                  <span className="truncate">{set.label}</span>
-                  <span
-                    className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded shrink-0"
-                    style={{
-                      backgroundColor: isCustom
-                        ? active
-                          ? 'rgba(5, 150, 105, 0.18)'
-                          : 'rgba(16, 185, 129, 0.2)'
-                        : active
-                          ? 'rgba(0, 0, 0, 0.1)'
-                          : 'rgba(255, 255, 255, 0.08)',
-                      color: isCustom
-                        ? active
-                          ? '#065f46'
-                          : '#6ee7b7'
-                        : active
-                          ? '#3f3f46'
-                          : '#a1a1aa',
-                    }}
-                  >
-                    {isCustom ? 'Criadas' : 'Original'}
-                  </span>
-                </span>
-                <span className="font-mono text-[10px] opacity-70 shrink-0">{set.count}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Fallback artwork selector for combining created + original sets */}
-        <div className="pt-1.5 space-y-1">
-          <label className="block text-[10px] uppercase tracking-wider text-zinc-500">
-            Fallback p/ sistemas sem arte
-          </label>
-          <select
-            value={fallbackArtworkSetId}
-            onChange={(e) => onChangeFallbackArtworkSet(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded text-xs bg-zinc-900 border border-white/10 text-zinc-100 outline-none"
-          >
-            <option value="none">Nenhum (deixar vazio)</option>
-            {artworkSets
-              .filter((set) => set.id !== artworkSetId)
-              .map((set) => (
-                <option key={set.id} value={set.id}>
-                  {set.label} ({set.count})
-                </option>
-              ))}
-          </select>
         </div>
       </div>
 

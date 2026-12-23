@@ -24,13 +24,10 @@ import { ArtworkGallery } from './components/ArtworkGallery';
 import { ArtworkStudio } from './components/ArtworkStudio';
 import { AssetsInspector } from './components/AssetsInspector';
 import { ConfigSidebar } from './components/ConfigSidebar';
-import { CompareModal } from './components/CompareModal';
 
 const STORAGE_KEY = 'abn-theme-studio-prefs-v1';
 
 interface SavedPrefs {
-  artworkSetId?: string;
-  fallbackArtworkSetId?: string;
   colorSchemeId?: ColorSchemeId;
   aspectRatio?: AspectRatioId;
   fontFamilyId?: FontFamilyId;
@@ -70,9 +67,9 @@ const DEFAULT_LANGUAGE: LanguageInfo = {
 
 const NAV_ITEMS: Array<{ id: AppView; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { id: 'system', label: 'System View', icon: Monitor },
-  { id: 'studio', label: 'Artwork Studio', icon: Sparkles },
+  { id: 'studio', label: 'Artwork', icon: Sparkles },
   { id: 'menu', label: 'Menu & Metadata', icon: LayoutList },
-  { id: 'gallery', label: 'Artwork Gallery', icon: Grid3X3 },
+  { id: 'gallery', label: 'Gallery', icon: Grid3X3 },
   { id: 'assets', label: 'Icons & Lang', icon: FolderOpen },
 ];
 
@@ -83,16 +80,8 @@ export const App: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<AppView>('system');
   const [showSidebar, setShowSidebar] = useState(true);
-  const [compareSystemId, setCompareSystemId] = useState<string | null>(null);
   const [studioSystemId, setStudioSystemId] = useState<string>('snes');
   const [clockText, setClockText] = useState<string>(formatClock);
-
-  const [artworkSetId, setArtworkSetId] = useState<string>(
-    initialPrefs.artworkSetId ?? 'artwork-custom',
-  );
-  const [fallbackArtworkSetId, setFallbackArtworkSetId] = useState<string>(
-    initialPrefs.fallbackArtworkSetId ?? 'artwork-default',
-  );
   const [colorSchemeId, setColorSchemeId] = useState<ColorSchemeId>(
     initialPrefs.colorSchemeId && initialPrefs.colorSchemeId in COLOR_SCHEMES
       ? initialPrefs.colorSchemeId
@@ -159,12 +148,6 @@ export const App: React.FC = () => {
       .then((data) => {
         if (cancelled) return;
         setAssets(data);
-        if (
-          data.artworkSets.length > 0 &&
-          !data.artworkSets.some((s) => s.id === artworkSetId)
-        ) {
-          setArtworkSetId(data.artworkSets[0].id);
-        }
       })
       .catch((err: unknown) => {
         if (!cancelled) {
@@ -178,8 +161,6 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     const prefs: SavedPrefs = {
-      artworkSetId,
-      fallbackArtworkSetId,
       colorSchemeId,
       aspectRatio,
       fontFamilyId,
@@ -200,8 +181,6 @@ export const App: React.FC = () => {
       // Ignore storage quota errors
     }
   }, [
-    artworkSetId,
-    fallbackArtworkSetId,
     colorSchemeId,
     aspectRatio,
     fontFamilyId,
@@ -219,20 +198,18 @@ export const App: React.FC = () => {
 
   const activeArtworkSet = useMemo(() => {
     if (!assets) return undefined;
-    return assets.artworkSets.find((s) => s.id === artworkSetId) ?? assets.artworkSets[0];
-  }, [assets, artworkSetId]);
-
-  const fallbackArtworkSet = useMemo(() => {
-    if (!assets || fallbackArtworkSetId === 'none') return undefined;
-    return assets.artworkSets.find((s) => s.id === fallbackArtworkSetId);
-  }, [assets, fallbackArtworkSetId]);
+    return (
+      assets.artworkSets.find((s) => s.id === 'artwork-custom') ??
+      assets.artworkSets[0]
+    );
+  }, [assets]);
 
   const carouselSystems = useMemo(() => {
     if (!assets) return FEATURED_SYSTEMS;
     const allSet = new Set(assets.systems);
     const featured = FEATURED_SYSTEMS.filter((id) => allSet.has(id));
-    if (featured.length > 0) return featured;
-    return assets.systems.slice(0, 24);
+    const remaining = assets.systems.filter((id) => !featured.includes(id));
+    return [...featured, ...remaining];
   }, [assets]);
 
   const activeLanguage = useMemo(() => {
@@ -287,7 +264,6 @@ export const App: React.FC = () => {
       }
       setAssets(nextAssets);
       if (savedSystemId && customSet) {
-        setArtworkSetId('artwork-custom');
         const idx = carouselSystems.indexOf(savedSystemId);
         if (idx !== -1) setActiveIndex(idx);
       }
@@ -296,7 +272,7 @@ export const App: React.FC = () => {
   );
 
   useEffect(() => {
-    if (activeView !== 'system' || compareSystemId) return;
+    if (activeView !== 'system') return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) {
         return;
@@ -311,13 +287,13 @@ export const App: React.FC = () => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeView, compareSystemId, activeIndex, carouselSystems.length, handleSelectIndex]);
+  }, [activeView, activeIndex, carouselSystems.length, handleSelectIndex]);
 
   if (error) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-zinc-950 text-zinc-100 p-6">
         <div className="max-w-md text-center space-y-2">
-          <h1 className="font-es-logo text-3xl">Art Book Next</h1>
+          <h1 className="font-es-logo text-3xl">K-Book-Next-ES</h1>
           <p className="text-sm text-zinc-400">Failed to load repository assets: {error}</p>
         </div>
       </div>
@@ -328,7 +304,7 @@ export const App: React.FC = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-zinc-950 text-zinc-200">
         <div className="text-center space-y-2">
-          <div className="font-es-logo text-4xl tracking-wide">Art Book Next</div>
+          <div className="font-es-logo text-4xl tracking-wide">K-Book-Next-ES</div>
           <p className="text-xs uppercase tracking-[0.2em] text-zinc-500">
             Scanning _inc theme assets...
           </p>
@@ -339,15 +315,14 @@ export const App: React.FC = () => {
 
   return (
     <div className="h-screen flex flex-col bg-[#111111] text-zinc-100 overflow-hidden">
-      {/* Top Studio Header */}
+      {/* Top Header */}
       <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-b border-white/10 bg-zinc-950">
         <div className="flex items-center gap-3 min-w-0">
           <span className="font-es-logo text-xl tracking-wide text-white whitespace-nowrap">
-            Art Book Next
+            K-Book-Next-ES
           </span>
           <span className="hidden sm:inline text-[11px] font-mono text-zinc-500 truncate">
-            {assets.totalArtworkFiles} art files · {assets.artworkSets.length} sets ·{' '}
-            {assets.languages.length} locales
+            {assets.totalArtworkFiles} artes · {assets.languages.length} locales
           </span>
         </div>
 
@@ -391,12 +366,10 @@ export const App: React.FC = () => {
               scheme={activeScheme}
               aspectRatio={aspectRatio}
               artworkSet={activeArtworkSet}
-              fallbackArtworkSet={fallbackArtworkSet}
               carouselSystems={carouselSystems}
               activeIndex={activeIndex}
               onSelectIndex={handleSelectIndex}
               onOpenMenu={() => setActiveView('menu')}
-              onCompareSystem={setCompareSystemId}
               onOpenStudio={handleOpenStudioForSystem}
               language={activeLanguage}
               fontPreset={activeFontPreset}
@@ -418,10 +391,7 @@ export const App: React.FC = () => {
               initialSystemId={studioSystemId}
               scheme={activeScheme}
               onAssetsUpdated={handleAssetsUpdated}
-              onViewInCarousel={(sysId) => {
-                setArtworkSetId('artwork-custom');
-                handlePreviewInCarousel(sysId);
-              }}
+              onViewInCarousel={handlePreviewInCarousel}
             />
           )}
 
@@ -432,12 +402,7 @@ export const App: React.FC = () => {
               onChangeColorScheme={setColorSchemeId}
               aspectRatio={aspectRatio}
               onChangeAspectRatio={setAspectRatio}
-              artworkSets={assets.artworkSets}
               artworkSet={activeArtworkSet}
-              artworkSetId={artworkSetId}
-              onChangeArtworkSet={setArtworkSetId}
-              fallbackArtworkSetId={fallbackArtworkSetId}
-              onChangeFallbackArtworkSet={setFallbackArtworkSetId}
               activeSystemId={activeSystemId}
               language={activeLanguage}
               fontPreset={activeFontPreset}
@@ -466,10 +431,7 @@ export const App: React.FC = () => {
 
           {activeView === 'gallery' && (
             <ArtworkGallery
-              artworkSets={assets.artworkSets}
-              activeSetId={artworkSetId}
-              onChangeSet={setArtworkSetId}
-              onCompareSystem={setCompareSystemId}
+              artworkSet={activeArtworkSet}
               onPreviewInCarousel={handlePreviewInCarousel}
               onRemakeSystem={handleOpenStudioForSystem}
               scheme={activeScheme}
@@ -492,11 +454,7 @@ export const App: React.FC = () => {
 
         {showSidebar && activeView !== 'studio' && (
           <ConfigSidebar
-            artworkSets={assets.artworkSets}
-            artworkSetId={artworkSetId}
-            onChangeArtworkSet={setArtworkSetId}
-            fallbackArtworkSetId={fallbackArtworkSetId}
-            onChangeFallbackArtworkSet={setFallbackArtworkSetId}
+            artworkSet={activeArtworkSet}
             colorSchemeId={colorSchemeId}
             onChangeColorScheme={setColorSchemeId}
             aspectRatio={aspectRatio}
@@ -527,19 +485,6 @@ export const App: React.FC = () => {
           />
         )}
       </div>
-
-      {/* Side-by-side artwork comparison modal */}
-      <CompareModal
-        systemId={compareSystemId}
-        artworkSets={assets.artworkSets}
-        scheme={activeScheme}
-        onClose={() => setCompareSystemId(null)}
-        onUseSet={(setId) => {
-          setArtworkSetId(setId);
-          setActiveView('system');
-        }}
-        onRemakeSystem={handleOpenStudioForSystem}
-      />
     </div>
   );
 };

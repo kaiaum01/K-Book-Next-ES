@@ -77,7 +77,7 @@ export const AssetsInspector: React.FC<AssetsInspectorProps> = ({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="p-3 rounded bg-zinc-950/70 border border-white/5">
-              <div className="font-es-logo text-2xl text-white">Art Book Next</div>
+              <div className="font-es-logo text-2xl text-white">K-Book-Next-ES</div>
               <div className="text-[11px] font-mono text-zinc-400 mt-1">ChangaOne-Italic.ttf</div>
             </div>
             <div className="p-3 rounded bg-zinc-950/70 border border-white/5">

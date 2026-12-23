@@ -9,7 +9,6 @@ import {
   SAMPLE_METADATA_FIELDS,
   formatSystemName,
   resolveArtworkUrl,
-  resolveArtworkWithFallback,
 } from '../types/theme';
 import type {
   ArtworkSetInfo,
@@ -34,12 +33,7 @@ interface MenuViewPreviewProps {
   onChangeColorScheme: (id: ColorSchemeId) => void;
   aspectRatio: AspectRatioId;
   onChangeAspectRatio: (id: AspectRatioId) => void;
-  artworkSets: ArtworkSetInfo[];
   artworkSet: ArtworkSetInfo | undefined;
-  artworkSetId: string;
-  onChangeArtworkSet: (id: string) => void;
-  fallbackArtworkSetId: string;
-  onChangeFallbackArtworkSet: (id: string) => void;
   activeSystemId: string;
   language: LanguageInfo;
   fontPreset: FontPreset;
@@ -100,12 +94,7 @@ export const MenuViewPreview: React.FC<MenuViewPreviewProps> = ({
   onChangeColorScheme,
   aspectRatio,
   onChangeAspectRatio,
-  artworkSets,
   artworkSet,
-  artworkSetId,
-  onChangeArtworkSet,
-  fallbackArtworkSetId,
-  onChangeFallbackArtworkSet,
   activeSystemId,
   language,
   fontPreset,
@@ -139,12 +128,9 @@ export const MenuViewPreview: React.FC<MenuViewPreviewProps> = ({
   const [exportedXml, setExportedXml] = useState(false);
 
   const iconClass = scheme.isLight ? 'icon-dark-tint' : '';
-  const fallbackSet =
-    fallbackArtworkSetId !== 'none'
-      ? artworkSets.find((s) => s.id === fallbackArtworkSetId)
-      : undefined;
-  const resolvedArt = resolveArtworkWithFallback(artworkSet, fallbackSet, activeSystemId);
+  const resolvedArt = resolveArtworkUrl(artworkSet, activeSystemId);
   const activeEntry = ES_MENU_ENTRIES[selectedRow] ?? ES_MENU_ENTRIES[0];
+  const artworkCount = artworkSet?.count ?? 0;
 
   const handleSelectRow = (idx: number, entryLabel?: string) => {
     setSelectedRow(idx);
@@ -159,9 +145,7 @@ export const MenuViewPreview: React.FC<MenuViewPreviewProps> = ({
 
   const handleExportThemeXml = () => {
     const xml = generateThemeXml({
-      artworkSets,
-      selectedArtworkSetId: artworkSetId,
-      fallbackArtworkSetId,
+      artworkCount,
       colorSchemeId,
       fontFamilyId,
       fontSize,
@@ -172,22 +156,10 @@ export const MenuViewPreview: React.FC<MenuViewPreviewProps> = ({
     window.setTimeout(() => setExportedXml(false), 2400);
   };
 
-  const setIds = artworkSets.map((s) => s.id);
-  const fallbackIds = ['none', ...setIds.filter((id) => id !== artworkSetId)];
   const colorIds = Object.keys(COLOR_SCHEMES) as ColorSchemeId[];
   const fontIds = Object.keys(FONT_PRESETS) as FontFamilyId[];
   const fontSizeIds = Object.keys(FONT_SIZE_SCALE) as FontSizeId[];
   const ratioIds = Object.keys(ASPECT_RATIOS) as AspectRatioId[];
-
-  const activeSetLabel =
-    artworkSet?.id === 'artwork-custom'
-      ? `Custom • Criadas (${artworkSet.count})`
-      : `${artworkSet?.label ?? 'Default'} (${artworkSet?.count ?? 0})`;
-
-  const fallbackLabel =
-    fallbackArtworkSetId === 'none'
-      ? 'Nenhum'
-      : artworkSets.find((s) => s.id === fallbackArtworkSetId)?.label ?? fallbackArtworkSetId;
 
   const themeOptionRows: Array<{
     id: string;
@@ -196,32 +168,6 @@ export const MenuViewPreview: React.FC<MenuViewPreviewProps> = ({
     onPrev: () => void;
     onNext: () => void;
   }> = [
-    {
-      id: 'system-artwork',
-      label: 'System Artwork',
-      value: activeSetLabel,
-      onPrev: () => {
-        onChangeArtworkSet(cycleOption(setIds, artworkSetId, -1));
-        onPlayScroll();
-      },
-      onNext: () => {
-        onChangeArtworkSet(cycleOption(setIds, artworkSetId, 1));
-        onPlayScroll();
-      },
-    },
-    {
-      id: 'artwork-fallback',
-      label: 'Fallback Artwork',
-      value: fallbackLabel,
-      onPrev: () => {
-        onChangeFallbackArtworkSet(cycleOption(fallbackIds, fallbackArtworkSetId, -1));
-        onPlayScroll();
-      },
-      onNext: () => {
-        onChangeFallbackArtworkSet(cycleOption(fallbackIds, fallbackArtworkSetId, 1));
-        onPlayScroll();
-      },
-    },
     {
       id: 'color-scheme',
       label: 'Color Scheme',
@@ -364,9 +310,9 @@ export const MenuViewPreview: React.FC<MenuViewPreviewProps> = ({
 
   const headerSubtitle =
     mode === 'main-menu'
-      ? 'Art Book Next'
+      ? 'K-Book-Next-ES'
       : mode === 'theme-options'
-        ? `${artworkSet?.label ?? 'Default'} • ${artworkSets.length} artwork sets`
+        ? `K-Book-Next-ES • ${artworkCount} artes`
         : `142 ${language.gamesLabel}`;
 
   return (
@@ -514,122 +460,65 @@ export const MenuViewPreview: React.FC<MenuViewPreviewProps> = ({
               })}
             </div>
 
-            {/* Right panel: Live preview across ALL artwork sets + theme.xml export */}
+            {/* Right panel: Unified theme artwork preview + theme.xml export */}
             <div
-              className="hidden md:flex flex-col justify-between p-4 gap-3 overflow-y-auto abn-scroll"
+              className="hidden md:flex flex-col justify-between p-4 gap-3 overflow-hidden"
               style={{
                 backgroundColor: scheme.surface,
                 borderLeft: `1px solid ${scheme.panelBorder}`,
               }}
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div
-                      className="text-[10px] uppercase tracking-[0.2em]"
-                      style={{ color: scheme.muted }}
-                    >
-                      System Artwork Preview
-                    </div>
-                    <div
-                      className="font-bold"
-                      style={{ fontSize: `${Math.round(15 * fontScale)}px` }}
-                    >
-                      {formatSystemName(activeSystemId)}
-                    </div>
-                  </div>
-                  <span
-                    className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded"
-                    style={{
-                      backgroundColor: resolvedArt.isFallback
-                        ? 'rgba(245, 158, 11, 0.18)'
-                        : scheme.accentSoft,
-                      color: resolvedArt.isFallback
-                        ? scheme.isLight
-                          ? '#92400e'
-                          : '#fcd34d'
-                        : scheme.text,
-                    }}
+              <div className="flex items-center justify-between shrink-0">
+                <div>
+                  <div
+                    className="text-[10px] uppercase tracking-[0.2em]"
+                    style={{ color: scheme.muted }}
                   >
-                    {resolvedArt.sourceLabel
-                      ? resolvedArt.isFallback
-                        ? `Fallback: ${resolvedArt.sourceLabel}`
-                        : resolvedArt.sourceLabel
-                      : 'Sem arte'}
-                  </span>
+                    K-Book-Next-ES
+                  </div>
+                  <div
+                    className="font-bold"
+                    style={{ fontSize: `${Math.round(15 * fontScale)}px` }}
+                  >
+                    {formatSystemName(activeSystemId)}
+                  </div>
                 </div>
-
-                {/* Live 6-set clickable artwork picker */}
-                <div className="grid grid-cols-3 gap-2">
-                  {artworkSets.map((set) => {
-                    const thumb = resolveArtworkUrl(set, activeSystemId);
-                    const active = set.id === artworkSetId;
-                    const isCustom = set.id === 'artwork-custom';
-                    return (
-                      <button
-                        key={set.id}
-                        type="button"
-                        onClick={() => {
-                          onChangeArtworkSet(set.id);
-                          onPlayScroll();
-                        }}
-                        className="flex flex-col rounded overflow-hidden border transition-all cursor-pointer text-left"
-                        style={{
-                          backgroundColor: scheme.stripBackdrop,
-                          borderColor: active ? scheme.accent : scheme.panelBorder,
-                          boxShadow: active ? `0 0 0 1px ${scheme.accent}` : 'none',
-                        }}
-                      >
-                        <div className="relative h-20 w-full flex items-center justify-center p-1">
-                          {thumb.url ? (
-                            <img
-                              src={thumb.url}
-                              alt={`${formatSystemName(activeSystemId)} — ${set.label}`}
-                              className="h-full w-full object-contain"
-                            />
-                          ) : (
-                            <span
-                              className="text-[9px] uppercase opacity-45"
-                              style={{ color: scheme.text }}
-                            >
-                              —
-                            </span>
-                          )}
-                          <span
-                            className="absolute top-1 left-1 text-[8px] font-bold uppercase px-1 rounded"
-                            style={{
-                              backgroundColor: isCustom
-                                ? 'rgba(16, 185, 129, 0.85)'
-                                : 'rgba(0, 0, 0, 0.65)',
-                              color: '#ffffff',
-                            }}
-                          >
-                            {isCustom ? 'Nova' : 'Orig'}
-                          </span>
-                        </div>
-                        <div
-                          className="px-1.5 py-1 flex items-center justify-between gap-1"
-                          style={{
-                            backgroundColor: active ? scheme.selectionBg : scheme.panel,
-                            color: active ? scheme.selectionText : scheme.text,
-                          }}
-                        >
-                          <span className="text-[10px] font-bold truncate">{set.label}</span>
-                          <span className="text-[9px] font-mono opacity-75">{set.count}</span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
+                <span
+                  className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded"
+                  style={{
+                    backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                    color: scheme.isLight ? '#065f46' : '#6ee7b7',
+                  }}
+                >
+                  {artworkCount} artes exclusivas
+                </span>
               </div>
 
               <div
-                className="pt-3 flex items-center justify-between gap-2"
+                className="flex-1 min-h-0 flex items-center justify-center rounded-md p-2 overflow-hidden"
+                style={{
+                  backgroundColor: scheme.stripBackdrop,
+                  border: `1px solid ${scheme.panelBorder}`,
+                }}
+              >
+                {resolvedArt.url ? (
+                  <img
+                    src={resolvedArt.url}
+                    alt={formatSystemName(activeSystemId)}
+                    className="max-h-full max-w-full object-contain drop-shadow-2xl"
+                  />
+                ) : (
+                  <span className="text-xs opacity-50">Sem arte gerada</span>
+                )}
+              </div>
+
+              <div
+                className="pt-3 flex items-center justify-between gap-2 shrink-0"
                 style={{ borderTop: `1px solid ${scheme.panelBorder}` }}
               >
                 <div className="text-[10px] leading-snug" style={{ color: scheme.muted }}>
-                  Inclui todos os {artworkSets.length} tipos de arte (criadas + originais) no{' '}
-                  <span className="font-mono">theme.xml</span>.
+                  Exporta <span className="font-mono">theme.xml</span> unificado usando apenas as{' '}
+                  {artworkCount} artes geradas.
                 </div>
                 <button
                   type="button"
@@ -896,7 +785,7 @@ export const MenuViewPreview: React.FC<MenuViewPreviewProps> = ({
                     fontSize: `${Math.round(12 * fontScale)}px`,
                   }}
                 >
-                  Demonstrates how Art Book Next pairs its coffee-table system artwork with
+                  Demonstrates how K-Book-Next-ES pairs its unified system artwork with
                   FontAwesome-derived metadata SVGs and localized counts ({language.gameLabel} /{' '}
                   {language.gamesLabel}).
                 </p>

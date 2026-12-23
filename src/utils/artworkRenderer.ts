@@ -23,7 +23,7 @@ export interface ProceduralStylePreset {
 export const PROCEDURAL_PRESETS: ProceduralStylePreset[] = [
   {
     id: 'obsidian',
-    label: 'Obsidian Studio',
+    label: 'Obsidian',
     bgTop: '#1d1f26',
     bgBottom: '#090a0d',
     accent: '#e5e7eb',
@@ -349,7 +349,7 @@ export function renderArtworkToCanvas(
     ctx.restore();
   }
 
-  // Optional crisp Art Book Next bevel stroke inside diagonal edges
+  // Optional crisp K-Book-Next-ES bevel stroke inside diagonal edges
   if (opts.edgeHighlight && opts.masked) {
     ctx.save();
     traceStripMask(ctx);

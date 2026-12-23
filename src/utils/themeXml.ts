@@ -1,6 +1,5 @@
 import { COLOR_SCHEMES, FONT_PRESETS } from '../types/theme';
 import type {
-  ArtworkSetInfo,
   AspectRatioId,
   ColorSchemeId,
   FontFamilyId,
@@ -8,9 +7,7 @@ import type {
 } from '../types/theme';
 
 export interface ThemeXmlOptions {
-  artworkSets: ArtworkSetInfo[];
-  selectedArtworkSetId: string;
-  fallbackArtworkSetId: string;
+  artworkCount: number;
   colorSchemeId: ColorSchemeId;
   fontFamilyId: FontFamilyId;
   fontSize: FontSizeId;
@@ -28,33 +25,12 @@ function escapeXml(value: string): string {
 
 export function generateThemeXml(options: ThemeXmlOptions): string {
   const {
-    artworkSets,
-    selectedArtworkSetId,
-    fallbackArtworkSetId,
+    artworkCount,
     colorSchemeId,
     fontFamilyId,
     fontSize,
     aspectRatio,
   } = options;
-
-  const fallbackDir = fallbackArtworkSetId !== 'none' ? fallbackArtworkSetId : '';
-
-  const artworkSubsetLines = artworkSets.map((set) => {
-    const isCustom = set.id === 'artwork-custom';
-    const isDefault = set.id === selectedArtworkSetId;
-    const displayName = isCustom ? 'Custom (Created Studio)' : set.label;
-    const fallbackLine =
-      fallbackDir && fallbackDir !== set.id
-        ? `\n      <path>./_inc/systems/${escapeXml(fallbackDir)}/\${system.theme}.png</path>\n      <path>./_inc/systems/${escapeXml(fallbackDir)}/_default.png</path>`
-        : '';
-
-    return `    <include name="${escapeXml(set.id)}" displayName="${escapeXml(displayName)}"${isDefault ? ' default="true"' : ''}>
-      <!-- ${set.count} artwork files in _inc/systems/${escapeXml(set.id)}/ -->
-      <path>./_inc/systems/${escapeXml(set.id)}/\${system.theme}.png</path>
-      <path>./_inc/systems/${escapeXml(set.id)}/\${system.theme}.svg</path>
-      <path>./_inc/systems/${escapeXml(set.id)}/_default.png</path>${fallbackLine}
-    </include>`;
-  });
 
   const colorLines = (Object.keys(COLOR_SCHEMES) as ColorSchemeId[]).map((id) => {
     const c = COLOR_SCHEMES[id];
@@ -86,18 +62,20 @@ export function generateThemeXml(options: ThemeXmlOptions): string {
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Art Book Next ES — Generated Theme Configuration
-  Includes all ${artworkSets.length} system artwork sets (created + original),
+  K-Book-Next-ES — Unified Theme Configuration
+  Single artwork set with ${artworkCount} generated system artworks,
   ${Object.keys(COLOR_SCHEMES).length} color schemes, and ${Object.keys(FONT_PRESETS).length} font presets.
   Default Aspect Ratio: ${aspectRatio} | Font Size: ${fontSize}
 -->
 <theme>
   <formatVersion>7</formatVersion>
 
-  <!-- System Artwork Sets (choose in User Interface Settings > Theme Configuration) -->
-  <subset name="system-artwork" displayName="System Artwork">
-${artworkSubsetLines.join('\n')}
-  </subset>
+  <!-- Unified System Artwork Path -->
+  <view name="system">
+    <image name="system-artwork" extra="true">
+      <path>./_inc/systems/artwork-custom/\${system.theme}.png</path>
+    </image>
+  </view>
 
   <!-- Color Schemes -->
   <subset name="color-scheme" displayName="Color Scheme">
@@ -109,8 +87,9 @@ ${colorLines.join('\n')}
 ${fontLines.join('\n')}
   </subset>
 
-  <!-- Aspect Ratio & Font Size defaults -->
+  <!-- Aspect Ratio, Font Size & Status Icons -->
   <variables>
+    <theme.name>K-Book-Next-ES</theme.name>
     <theme.aspectRatio>${escapeXml(aspectRatio)}</theme.aspectRatio>
     <theme.fontSize>${escapeXml(fontSize)}</theme.fontSize>
     <icon.bluetooth>./_inc/images/network-icon-bluetooth.svg</icon.bluetooth>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronLeft, ChevronRight, Layers, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import type {
   ArtworkSetInfo,
   AspectRatioId,
@@ -13,7 +13,7 @@ import type {
 import {
   ASPECT_RATIOS,
   formatSystemName,
-  resolveArtworkWithFallback,
+  resolveArtworkUrl,
 } from '../types/theme';
 import { StatusBar } from './StatusBar';
 import { HelpBar } from './HelpBar';
@@ -22,12 +22,10 @@ interface SystemViewPreviewProps {
   scheme: ColorScheme;
   aspectRatio: AspectRatioId;
   artworkSet: ArtworkSetInfo | undefined;
-  fallbackArtworkSet?: ArtworkSetInfo;
   carouselSystems: string[];
   activeIndex: number;
   onSelectIndex: (nextIndex: number) => void;
   onOpenMenu: () => void;
-  onCompareSystem: (systemId: string) => void;
   onOpenStudio: (systemId: string) => void;
   language: LanguageInfo;
   fontPreset: FontPreset;
@@ -53,12 +51,10 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
   scheme,
   aspectRatio,
   artworkSet,
-  fallbackArtworkSet,
   carouselSystems,
   activeIndex,
   onSelectIndex,
   onOpenMenu,
-  onCompareSystem,
   onOpenStudio,
   language,
   fontPreset,
@@ -75,11 +71,6 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
   const ratioMeta = ASPECT_RATIOS[aspectRatio];
   const count = carouselSystems.length;
   const activeSystemId = carouselSystems[wrapIndex(activeIndex, count)] ?? 'snes';
-  const activeResolved = resolveArtworkWithFallback(
-    artworkSet,
-    fallbackArtworkSet,
-    activeSystemId,
-  );
 
   // Deterministic preview game count so labels switch between singular/plural cleanly
   const sampleGameCount =
@@ -132,7 +123,7 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
               className="text-[11px] font-bold uppercase tracking-[0.2em] opacity-75"
               style={{ color: scheme.text }}
             >
-              Art Book Next
+              K-Book-Next-ES
             </span>
             <span
               className="text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded"
@@ -142,19 +133,8 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
                 border: `1px solid ${scheme.panelBorder}`,
               }}
             >
-              {artworkSet?.label ?? 'Default'}
+              {artworkSet?.count ?? 0} artes
             </span>
-            {activeResolved.isFallback && (
-              <span
-                className="text-[10px] font-medium px-2 py-0.5 rounded"
-                style={{
-                  backgroundColor: 'rgba(245, 158, 11, 0.16)',
-                  color: scheme.isLight ? '#92400e' : '#fcd34d',
-                }}
-              >
-                fallback: {activeResolved.sourceLabel ?? '_default'}
-              </span>
-            )}
           </div>
 
           <StatusBar
@@ -179,11 +159,7 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
             {visibleSlots.map((offset) => {
               const idx = wrapIndex(activeIndex + offset, count);
               const systemId = carouselSystems[idx];
-              const resolved = resolveArtworkWithFallback(
-                artworkSet,
-                fallbackArtworkSet,
-                systemId,
-              );
+              const resolved = resolveArtworkUrl(artworkSet, systemId);
               const isCenter = offset === 0;
               const distance = Math.abs(offset);
 
@@ -312,19 +288,6 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => onCompareSystem(activeSystemId)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-[11px] font-semibold uppercase tracking-wider transition-opacity hover:opacity-90 cursor-pointer"
-                style={{
-                  backgroundColor: scheme.accentSoft,
-                  color: scheme.text,
-                  border: `1px solid ${scheme.panelBorder}`,
-                }}
-              >
-                <Layers className="h-3.5 w-3.5" />
-                Compare sets
-              </button>
-              <button
-                type="button"
                 onClick={onOpenMenu}
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-[11px] font-semibold uppercase tracking-wider transition-opacity hover:opacity-90 cursor-pointer"
                 style={{
@@ -347,8 +310,7 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
             hints={[
               { icon: 'help-dpad-leftright.svg', label: 'Choose System' },
               { icon: 'help-button-south.svg', label: 'Select' },
-              { icon: 'help-button-west.svg', label: 'Compare Sets' },
-              { icon: 'help-button-north.svg', label: 'Menu' },
+              { icon: 'help-button-north.svg', label: 'Theme Options' },
             ]}
           />
         )}

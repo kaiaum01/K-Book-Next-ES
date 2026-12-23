@@ -111,14 +111,6 @@ export const ArtworkStudio: React.FC<ArtworkStudioProps> = ({
     return base;
   }, [assets.systems]);
 
-  const existingDefaultUrl = useMemo(() => {
-    for (const setId of ['artwork-default', 'artwork-nintendont', 'artwork-circuit', 'artwork-noir', 'artwork-classic']) {
-      const found = assets.artworkSets.find((s) => s.id === setId)?.files[systemId];
-      if (found) return found;
-    }
-    return null;
-  }, [assets.artworkSets, systemId]);
-
   // Load image whenever activeImageSrc changes
   useEffect(() => {
     if (sourceMode !== 'image' || !activeImageSrc) return;
@@ -402,7 +394,7 @@ export const ArtworkStudio: React.FC<ArtworkStudioProps> = ({
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-amber-300" />
-            <span className="text-sm font-bold text-white">Artwork Studio</span>
+            <span className="text-sm font-bold text-white">Artwork</span>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-zinc-300">
               {ART_STRIP_MASK.width}×{ART_STRIP_MASK.height} PNG
             </span>
@@ -494,7 +486,7 @@ export const ArtworkStudio: React.FC<ArtworkStudioProps> = ({
                 onChange={(e) => setMasked(e.target.checked)}
                 className="accent-white"
               />
-              Máscara diagonal Art Book Next
+              Máscara diagonal K-Book-Next-ES
             </label>
             <label className="inline-flex items-center gap-1.5 text-[11px] text-zinc-300 cursor-pointer">
               <input
@@ -528,18 +520,6 @@ export const ArtworkStudio: React.FC<ArtworkStudioProps> = ({
                   : 'Arte vetorial/procedural ao vivo'}
               </span>
             </div>
-
-            {/* Reference original strip */}
-            {existingDefaultUrl && (
-              <div className="hidden md:flex flex-col items-center h-full justify-center opacity-70">
-                <img
-                  src={existingDefaultUrl}
-                  alt={`Original ${systemId}`}
-                  className="h-full max-h-[420px] w-auto object-contain rounded border border-white/10 bg-zinc-950/60"
-                />
-                <span className="mt-2 text-[10px] font-mono text-zinc-500">Original atual</span>
-              </div>
-            )}
           </div>
 
           {statusMessage && (
@@ -666,20 +646,6 @@ export const ArtworkStudio: React.FC<ArtworkStudioProps> = ({
                     );
                   })}
                 </div>
-                {existingDefaultUrl && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveImageSrc(existingDefaultUrl);
-                      setOffsetX(0);
-                      setOffsetY(0);
-                      setZoom(1);
-                    }}
-                    className="text-[11px] text-zinc-400 hover:text-zinc-200 underline cursor-pointer"
-                  >
-                    Carregar arte original de “{systemId}” para remixar
-                  </button>
-                )}
               </div>
 
               {/* Framing & Color Adjustments */}

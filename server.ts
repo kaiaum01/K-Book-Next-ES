@@ -51,12 +51,7 @@ type ThemeAssetsResponse = {
 };
 
 const SET_LABELS: Record<string, string> = {
-  'artwork-custom': 'Custom',
-  'artwork-default': 'Default',
-  'artwork-nintendont': 'Nintendont',
-  'artwork-circuit': 'Circuit',
-  'artwork-noir': 'Noir',
-  'artwork-classic': 'Classic',
+  'artwork-custom': 'K-Book-Next-ES',
 };
 
 const LANG_CODE_MAP: Record<string, string> = {
@@ -98,19 +93,8 @@ function scanThemeAssets(): ThemeAssetsResponse {
       .filter((entry) => entry.isDirectory())
       .map((entry) => entry.name)
       .sort((a, b) => {
-        const order = [
-          'artwork-custom',
-          'artwork-default',
-          'artwork-nintendont',
-          'artwork-circuit',
-          'artwork-noir',
-          'artwork-classic',
-        ];
-        const idxA = order.indexOf(a);
-        const idxB = order.indexOf(b);
-        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-        if (idxA !== -1) return -1;
-        if (idxB !== -1) return 1;
+        if (a === 'artwork-custom') return -1;
+        if (b === 'artwork-custom') return 1;
         return a.localeCompare(b);
       });
 
@@ -366,7 +350,7 @@ async function startServer(): Promise<void> {
   }
 
   app.listen(PORT, HOST, () => {
-    console.log(`Art Book Next ES Theme Studio running at http://${HOST}:${PORT}`);
+    console.log(`K-Book-Next-ES running at http://${HOST}:${PORT}`);
   });
 }
 

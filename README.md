@@ -1,4 +1,4 @@
-# Art Book Next for EmulationStation
+# K-Book-Next-ES for EmulationStation
 A simple theme based on the style of a coffee table book for distributions that use this fork of [EmulationStation](https://github.com/batocera-linux/batocera-emulationstation).  Specifically [Batocera](https://batocera.org/) (v40 and above), [Knulli](https://www.knulli.org/), [RockNIX](https://rocknix.org/) and [RetroBat](https://www.retrobat.org/)
 
 ## Preview
@@ -32,7 +32,7 @@ The following EmulationStation settings can also be changed and will update the 
 
 ## Theme Customizations
 
-Art Book Next allows customizations to system artwork and color schemes without the need to edit the source XML.  This enables you to change the look of the theme and still retain your changes when the theme is updated.
+K-Book-Next-ES allows customizations to system artwork and color schemes without the need to edit the source XML.  This enables you to change the look of the theme and still retain your changes when the theme is updated.
 
 ### Start Here
 - Make sure the `Distribution` setting is set to the correct value for your current OS (e.g. Batocera/Knulli or RetroBat)
