@@ -3,13 +3,16 @@ import { Monitor, LayoutList, Grid3X3, FolderOpen, SlidersHorizontal, Sparkles }
 import {
   COLOR_SCHEMES,
   FEATURED_SYSTEMS,
+  FONT_PRESETS,
   FONT_SIZE_SCALE,
 } from './types/theme';
 import type {
   AppView,
   AspectRatioId,
   BatteryLevelId,
+  BluetoothStatusId,
   ColorSchemeId,
+  FontFamilyId,
   FontSizeId,
   LanguageInfo,
   NetworkStatusId,
@@ -27,8 +30,10 @@ const STORAGE_KEY = 'abn-theme-studio-prefs-v1';
 
 interface SavedPrefs {
   artworkSetId?: string;
+  fallbackArtworkSetId?: string;
   colorSchemeId?: ColorSchemeId;
   aspectRatio?: AspectRatioId;
+  fontFamilyId?: FontFamilyId;
   fontSize?: FontSizeId;
   languageCode?: string;
   showClock?: boolean;
@@ -36,6 +41,8 @@ interface SavedPrefs {
   showBattery?: boolean;
   batteryLevel?: BatteryLevelId;
   networkStatus?: NetworkStatusId;
+  showBluetooth?: boolean;
+  bluetoothStatus?: BluetoothStatusId;
   soundEnabled?: boolean;
 }
 
@@ -81,13 +88,23 @@ export const App: React.FC = () => {
   const [clockText, setClockText] = useState<string>(formatClock);
 
   const [artworkSetId, setArtworkSetId] = useState<string>(
-    initialPrefs.artworkSetId ?? 'artwork-default',
+    initialPrefs.artworkSetId ?? 'artwork-custom',
+  );
+  const [fallbackArtworkSetId, setFallbackArtworkSetId] = useState<string>(
+    initialPrefs.fallbackArtworkSetId ?? 'artwork-default',
   );
   const [colorSchemeId, setColorSchemeId] = useState<ColorSchemeId>(
-    initialPrefs.colorSchemeId ?? 'default',
+    initialPrefs.colorSchemeId && initialPrefs.colorSchemeId in COLOR_SCHEMES
+      ? initialPrefs.colorSchemeId
+      : 'default',
   );
   const [aspectRatio, setAspectRatio] = useState<AspectRatioId>(
     initialPrefs.aspectRatio ?? '16:9',
+  );
+  const [fontFamilyId, setFontFamilyId] = useState<FontFamilyId>(
+    initialPrefs.fontFamilyId && initialPrefs.fontFamilyId in FONT_PRESETS
+      ? initialPrefs.fontFamilyId
+      : 'artbook',
   );
   const [fontSize, setFontSize] = useState<FontSizeId>(initialPrefs.fontSize ?? 'default');
   const [languageCode, setLanguageCode] = useState<string>(initialPrefs.languageCode ?? 'en');
@@ -99,6 +116,12 @@ export const App: React.FC = () => {
   );
   const [networkStatus, setNetworkStatus] = useState<NetworkStatusId>(
     initialPrefs.networkStatus ?? 'on',
+  );
+  const [showBluetooth, setShowBluetooth] = useState<boolean>(
+    initialPrefs.showBluetooth ?? true,
+  );
+  const [bluetoothStatus, setBluetoothStatus] = useState<BluetoothStatusId>(
+    initialPrefs.bluetoothStatus ?? 'on',
   );
   const [soundEnabled, setSoundEnabled] = useState<boolean>(initialPrefs.soundEnabled ?? true);
   const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -156,8 +179,10 @@ export const App: React.FC = () => {
   useEffect(() => {
     const prefs: SavedPrefs = {
       artworkSetId,
+      fallbackArtworkSetId,
       colorSchemeId,
       aspectRatio,
+      fontFamilyId,
       fontSize,
       languageCode,
       showClock,
@@ -165,6 +190,8 @@ export const App: React.FC = () => {
       showBattery,
       batteryLevel,
       networkStatus,
+      showBluetooth,
+      bluetoothStatus,
       soundEnabled,
     };
     try {
@@ -174,8 +201,10 @@ export const App: React.FC = () => {
     }
   }, [
     artworkSetId,
+    fallbackArtworkSetId,
     colorSchemeId,
     aspectRatio,
+    fontFamilyId,
     fontSize,
     languageCode,
     showClock,
@@ -183,6 +212,8 @@ export const App: React.FC = () => {
     showBattery,
     batteryLevel,
     networkStatus,
+    showBluetooth,
+    bluetoothStatus,
     soundEnabled,
   ]);
 
@@ -190,6 +221,11 @@ export const App: React.FC = () => {
     if (!assets) return undefined;
     return assets.artworkSets.find((s) => s.id === artworkSetId) ?? assets.artworkSets[0];
   }, [assets, artworkSetId]);
+
+  const fallbackArtworkSet = useMemo(() => {
+    if (!assets || fallbackArtworkSetId === 'none') return undefined;
+    return assets.artworkSets.find((s) => s.id === fallbackArtworkSetId);
+  }, [assets, fallbackArtworkSetId]);
 
   const carouselSystems = useMemo(() => {
     if (!assets) return FEATURED_SYSTEMS;
@@ -209,6 +245,7 @@ export const App: React.FC = () => {
   }, [assets, languageCode]);
 
   const activeScheme = COLOR_SCHEMES[colorSchemeId];
+  const activeFontPreset = FONT_PRESETS[fontFamilyId];
   const fontScale = FONT_SIZE_SCALE[fontSize].scale;
   const activeSystemId = carouselSystems[activeIndex] ?? carouselSystems[0] ?? 'snes';
 
@@ -354,6 +391,7 @@ export const App: React.FC = () => {
               scheme={activeScheme}
               aspectRatio={aspectRatio}
               artworkSet={activeArtworkSet}
+              fallbackArtworkSet={fallbackArtworkSet}
               carouselSystems={carouselSystems}
               activeIndex={activeIndex}
               onSelectIndex={handleSelectIndex}
@@ -361,6 +399,7 @@ export const App: React.FC = () => {
               onCompareSystem={setCompareSystemId}
               onOpenStudio={handleOpenStudioForSystem}
               language={activeLanguage}
+              fontPreset={activeFontPreset}
               fontScale={fontScale}
               showClock={showClock}
               clockText={clockText}
@@ -368,6 +407,8 @@ export const App: React.FC = () => {
               showBattery={showBattery}
               batteryLevel={batteryLevel}
               networkStatus={networkStatus}
+              showBluetooth={showBluetooth}
+              bluetoothStatus={bluetoothStatus}
             />
           )}
 
@@ -387,17 +428,38 @@ export const App: React.FC = () => {
           {activeView === 'menu' && (
             <MenuViewPreview
               scheme={activeScheme}
+              colorSchemeId={colorSchemeId}
+              onChangeColorScheme={setColorSchemeId}
               aspectRatio={aspectRatio}
+              onChangeAspectRatio={setAspectRatio}
+              artworkSets={assets.artworkSets}
               artworkSet={activeArtworkSet}
+              artworkSetId={artworkSetId}
+              onChangeArtworkSet={setArtworkSetId}
+              fallbackArtworkSetId={fallbackArtworkSetId}
+              onChangeFallbackArtworkSet={setFallbackArtworkSetId}
               activeSystemId={activeSystemId}
               language={activeLanguage}
+              fontPreset={activeFontPreset}
+              fontFamilyId={fontFamilyId}
+              onChangeFontFamily={setFontFamilyId}
+              fontSize={fontSize}
+              onChangeFontSize={setFontSize}
               fontScale={fontScale}
               showClock={showClock}
+              onToggleClock={() => setShowClock((v) => !v)}
               clockText={clockText}
               showHelp={showHelp}
+              onToggleHelp={() => setShowHelp((v) => !v)}
               showBattery={showBattery}
+              onToggleBattery={() => setShowBattery((v) => !v)}
               batteryLevel={batteryLevel}
               networkStatus={networkStatus}
+              onChangeNetworkStatus={setNetworkStatus}
+              showBluetooth={showBluetooth}
+              onToggleBluetooth={() => setShowBluetooth((v) => !v)}
+              bluetoothStatus={bluetoothStatus}
+              onChangeBluetoothStatus={setBluetoothStatus}
               onPlayScroll={playScrollSound}
             />
           )}
@@ -419,6 +481,10 @@ export const App: React.FC = () => {
               assets={assets}
               activeLangCode={languageCode}
               onSelectLanguage={setLanguageCode}
+              activeFontFamily={fontFamilyId}
+              onSelectFontFamily={setFontFamilyId}
+              activeColorScheme={colorSchemeId}
+              onSelectColorScheme={setColorSchemeId}
               onPlayScroll={playScrollSound}
             />
           )}
@@ -429,10 +495,14 @@ export const App: React.FC = () => {
             artworkSets={assets.artworkSets}
             artworkSetId={artworkSetId}
             onChangeArtworkSet={setArtworkSetId}
+            fallbackArtworkSetId={fallbackArtworkSetId}
+            onChangeFallbackArtworkSet={setFallbackArtworkSetId}
             colorSchemeId={colorSchemeId}
             onChangeColorScheme={setColorSchemeId}
             aspectRatio={aspectRatio}
             onChangeAspectRatio={setAspectRatio}
+            fontFamilyId={fontFamilyId}
+            onChangeFontFamily={setFontFamilyId}
             fontSize={fontSize}
             onChangeFontSize={setFontSize}
             languages={assets.languages}
@@ -448,6 +518,10 @@ export const App: React.FC = () => {
             onChangeBatteryLevel={setBatteryLevel}
             networkStatus={networkStatus}
             onChangeNetworkStatus={setNetworkStatus}
+            showBluetooth={showBluetooth}
+            onToggleBluetooth={() => setShowBluetooth((v) => !v)}
+            bluetoothStatus={bluetoothStatus}
+            onChangeBluetoothStatus={setBluetoothStatus}
             soundEnabled={soundEnabled}
             onToggleSound={() => setSoundEnabled((v) => !v)}
           />

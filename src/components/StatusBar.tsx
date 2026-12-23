@@ -1,5 +1,10 @@
 import React from 'react';
-import type { BatteryLevelId, ColorScheme, NetworkStatusId } from '../types/theme';
+import type {
+  BatteryLevelId,
+  BluetoothStatusId,
+  ColorScheme,
+  NetworkStatusId,
+} from '../types/theme';
 
 interface StatusBarProps {
   scheme: ColorScheme;
@@ -8,6 +13,8 @@ interface StatusBarProps {
   batteryLevel: BatteryLevelId;
   showBattery: boolean;
   networkStatus: NetworkStatusId;
+  showBluetooth?: boolean;
+  bluetoothStatus?: BluetoothStatusId;
   fontScale: number;
 }
 
@@ -18,6 +25,8 @@ export const StatusBar: React.FC<StatusBarProps> = ({
   batteryLevel,
   showBattery,
   networkStatus,
+  showBluetooth = false,
+  bluetoothStatus = 'on',
   fontScale,
 }) => {
   const iconClass = scheme.isLight ? 'icon-dark-tint' : '';
@@ -30,6 +39,20 @@ export const StatusBar: React.FC<StatusBarProps> = ({
         fontSize: `${Math.round(13 * fontScale)}px`,
       }}
     >
+      {showBluetooth && (
+        <img
+          src={
+            bluetoothStatus === 'on'
+              ? '/_inc/images/network-icon-bluetooth.svg'
+              : '/_inc/images/network-icon-bluetooth-off.svg'
+          }
+          alt={`Bluetooth ${bluetoothStatus}`}
+          title={`Bluetooth: ${bluetoothStatus}`}
+          className={`h-4 w-4 object-contain transition-opacity ${
+            bluetoothStatus === 'off' ? 'opacity-55' : ''
+          } ${iconClass}`}
+        />
+      )}
       <img
         src={`/_inc/images/network-icon-${networkStatus}.svg`}
         alt={`Network ${networkStatus}`}

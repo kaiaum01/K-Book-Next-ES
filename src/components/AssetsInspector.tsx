@@ -1,12 +1,25 @@
 import React from 'react';
 import { Volume2 } from 'lucide-react';
-import type { LanguageInfo, ThemeAssetsPayload } from '../types/theme';
-import { LANGUAGE_DISPLAY_NAMES } from '../types/theme';
+import type {
+  ColorSchemeId,
+  FontFamilyId,
+  LanguageInfo,
+  ThemeAssetsPayload,
+} from '../types/theme';
+import {
+  COLOR_SCHEMES,
+  FONT_PRESETS,
+  LANGUAGE_DISPLAY_NAMES,
+} from '../types/theme';
 
 interface AssetsInspectorProps {
   assets: ThemeAssetsPayload;
   activeLangCode: string;
   onSelectLanguage: (code: string) => void;
+  activeFontFamily: FontFamilyId;
+  onSelectFontFamily: (id: FontFamilyId) => void;
+  activeColorScheme: ColorSchemeId;
+  onSelectColorScheme: (id: ColorSchemeId) => void;
   onPlayScroll: () => void;
 }
 
@@ -45,6 +58,10 @@ export const AssetsInspector: React.FC<AssetsInspectorProps> = ({
   assets,
   activeLangCode,
   onSelectLanguage,
+  activeFontFamily,
+  onSelectFontFamily,
+  activeColorScheme,
+  onSelectColorScheme,
   onPlayScroll,
 }) => {
   return (
@@ -103,6 +120,100 @@ export const AssetsInspector: React.FC<AssetsInspectorProps> = ({
           </div>
         </section>
       </div>
+
+      {/* Interactive Typography Presets */}
+      <section className="rounded-lg border border-white/10 bg-zinc-900/60 p-4">
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-200">
+            Selectable Font Presets
+          </h3>
+          <span className="text-[11px] font-mono text-zinc-500">
+            {Object.keys(FONT_PRESETS).length} presets
+          </span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          {(Object.keys(FONT_PRESETS) as FontFamilyId[]).map((id) => {
+            const preset = FONT_PRESETS[id];
+            const active = id === activeFontFamily;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => onSelectFontFamily(id)}
+                className="p-3 rounded-md border text-left transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: active ? 'rgba(255,255,255,0.12)' : 'rgba(9,9,11,0.7)',
+                  borderColor: active ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.06)',
+                }}
+              >
+                <div
+                  className="text-lg text-white truncate"
+                  style={{
+                    fontFamily: preset.displayFont,
+                    fontStyle: preset.displayStyle,
+                    letterSpacing: preset.displayTracking,
+                  }}
+                >
+                  {preset.label}
+                </div>
+                <div
+                  className="text-[11px] text-zinc-400 mt-1 truncate"
+                  style={{ fontFamily: preset.uiFont }}
+                >
+                  {preset.description}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Interactive Theme Color Schemes */}
+      <section className="rounded-lg border border-white/10 bg-zinc-900/60 p-4">
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-200">
+            Theme Color Schemes
+          </h3>
+          <span className="text-[11px] font-mono text-zinc-500">
+            {Object.keys(COLOR_SCHEMES).length} themes
+          </span>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2.5">
+          {(Object.keys(COLOR_SCHEMES) as ColorSchemeId[]).map((id) => {
+            const preset = COLOR_SCHEMES[id];
+            const active = id === activeColorScheme;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => onSelectColorScheme(id)}
+                className="flex flex-col gap-2 p-2.5 rounded-md border text-left transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: preset.bg,
+                  borderColor: active ? preset.accent : preset.panelBorder,
+                  boxShadow: active ? `0 0 0 1px ${preset.accent}` : 'none',
+                }}
+              >
+                <div className="flex items-center gap-1">
+                  {preset.swatch.map((hex) => (
+                    <span
+                      key={hex}
+                      className="h-3 w-full rounded-sm border border-white/15"
+                      style={{ backgroundColor: hex }}
+                    />
+                  ))}
+                </div>
+                <div
+                  className="text-[11px] font-bold truncate"
+                  style={{ color: preset.text }}
+                >
+                  {preset.label}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Parsed Languages XML Table */}
       <section className="rounded-lg border border-white/10 bg-zinc-900/60 p-4">

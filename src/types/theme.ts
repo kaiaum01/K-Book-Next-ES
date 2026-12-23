@@ -36,15 +36,53 @@ export type ColorSchemeId =
   | 'steamos'
   | 'snes'
   | 'famicom'
-  | 'oled';
+  | 'oled'
+  | 'gameboy'
+  | 'cyberpunk'
+  | 'crt'
+  | 'dreamcast'
+  | 'ps2'
+  | 'nord'
+  | 'dracula'
+  | 'sunset';
 
 export type AspectRatioId = '16:9' | '16:10' | '4:3' | '3:2' | '1:1';
 
 export type FontSizeId = 'small' | 'default' | 'large' | 'xlarge';
 
+export type FontFamilyId =
+  | 'artbook'
+  | 'arcade'
+  | 'editorial'
+  | 'cyber'
+  | 'clean'
+  | 'poster'
+  | 'mono'
+  | 'handheld';
+
+export interface FontPreset {
+  id: FontFamilyId;
+  label: string;
+  description: string;
+  displayFont: string;
+  displayStyle: 'normal' | 'italic';
+  displayTracking?: string;
+  uiFont: string;
+  displayScale?: number;
+}
+
 export type BatteryLevelId = '0' | '25' | '50' | '75' | '100' | 'charging';
 
-export type NetworkStatusId = 'on' | 'wired' | 'off';
+export type NetworkStatusId =
+  | 'on'
+  | 'wifi-med'
+  | 'wifi-low'
+  | 'wired'
+  | 'hotspot'
+  | 'vpn'
+  | 'off';
+
+export type BluetoothStatusId = 'on' | 'off';
 
 export type AppView = 'system' | 'menu' | 'gallery' | 'studio' | 'assets';
 
@@ -566,6 +604,222 @@ export const COLOR_SCHEMES: Record<ColorSchemeId, ColorScheme> = {
     selectionText: '#000000',
     swatch: ['#000000', '#161616', '#ffffff'],
   },
+  gameboy: {
+    id: 'gameboy',
+    label: 'Game Boy',
+    isLight: true,
+    bg: '#c4cfa1',
+    surface: '#b4c28e',
+    panel: '#d3dcba',
+    panelBorder: 'rgba(44, 58, 32, 0.25)',
+    accent: '#2c3a20',
+    accentSoft: 'rgba(44, 58, 32, 0.14)',
+    text: '#1f2b17',
+    muted: '#4d5e3d',
+    stripBackdrop: '#9eab79',
+    selectionBg: '#2c3a20',
+    selectionText: '#d9e3bd',
+    swatch: ['#c4cfa1', '#8b9b68', '#2c3a20'],
+  },
+  cyberpunk: {
+    id: 'cyberpunk',
+    label: 'Night City',
+    isLight: false,
+    bg: '#0e0b16',
+    surface: '#161024',
+    panel: '#1e1532',
+    panelBorder: 'rgba(255, 46, 151, 0.28)',
+    accent: '#00f0ff',
+    accentSoft: 'rgba(0, 240, 255, 0.14)',
+    text: '#f8eefc',
+    muted: '#a493ba',
+    stripBackdrop: '#09060f',
+    selectionBg: '#ff2e97',
+    selectionText: '#ffffff',
+    swatch: ['#0e0b16', '#ff2e97', '#00f0ff'],
+  },
+  crt: {
+    id: 'crt',
+    label: 'CRT Amber',
+    isLight: false,
+    bg: '#120d08',
+    surface: '#1c140b',
+    panel: '#261b0e',
+    panelBorder: 'rgba(255, 176, 0, 0.25)',
+    accent: '#ffb000',
+    accentSoft: 'rgba(255, 176, 0, 0.14)',
+    text: '#ffe4a8',
+    muted: '#b58d46',
+    stripBackdrop: '#0b0804',
+    selectionBg: '#ffb000',
+    selectionText: '#140d04',
+    swatch: ['#120d08', '#8c5600', '#ffb000'],
+  },
+  dreamcast: {
+    id: 'dreamcast',
+    label: 'Dreamcast',
+    isLight: true,
+    bg: '#f2f4f7',
+    surface: '#e5e9ef',
+    panel: '#ffffff',
+    panelBorder: 'rgba(249, 115, 22, 0.22)',
+    accent: '#ea580c',
+    accentSoft: 'rgba(249, 115, 22, 0.12)',
+    text: '#1c2430',
+    muted: '#5d6b7d',
+    stripBackdrop: '#d9dfe8',
+    selectionBg: '#ea580c',
+    selectionText: '#ffffff',
+    swatch: ['#f2f4f7', '#9aa6b5', '#ea580c'],
+  },
+  ps2: {
+    id: 'ps2',
+    label: 'PS2 Midnight',
+    isLight: false,
+    bg: '#070b18',
+    surface: '#0e1630',
+    panel: '#142045',
+    panelBorder: 'rgba(59, 130, 246, 0.28)',
+    accent: '#60a5fa',
+    accentSoft: 'rgba(59, 130, 246, 0.16)',
+    text: '#e6efff',
+    muted: '#7d97c7',
+    stripBackdrop: '#040711',
+    selectionBg: '#2563eb',
+    selectionText: '#ffffff',
+    swatch: ['#070b18', '#1d4ed8', '#60a5fa'],
+  },
+  nord: {
+    id: 'nord',
+    label: 'Nord Frost',
+    isLight: false,
+    bg: '#2e3440',
+    surface: '#3b4252',
+    panel: '#434c5e',
+    panelBorder: 'rgba(136, 192, 208, 0.22)',
+    accent: '#88c0d0',
+    accentSoft: 'rgba(136, 192, 208, 0.15)',
+    text: '#eceff4',
+    muted: '#aeb7c7',
+    stripBackdrop: '#242933',
+    selectionBg: '#88c0d0',
+    selectionText: '#1e242e',
+    swatch: ['#2e3440', '#4c566a', '#88c0d0'],
+  },
+  dracula: {
+    id: 'dracula',
+    label: 'Dracula',
+    isLight: false,
+    bg: '#21222c',
+    surface: '#282a36',
+    panel: '#313442',
+    panelBorder: 'rgba(189, 147, 249, 0.24)',
+    accent: '#bd93f9',
+    accentSoft: 'rgba(189, 147, 249, 0.16)',
+    text: '#f8f8f2',
+    muted: '#9ea8c9',
+    stripBackdrop: '#191a21',
+    selectionBg: '#bd93f9',
+    selectionText: '#1a1b24',
+    swatch: ['#21222c', '#ff79c6', '#bd93f9'],
+  },
+  sunset: {
+    id: 'sunset',
+    label: 'Outrun',
+    isLight: false,
+    bg: '#190f24',
+    surface: '#241436',
+    panel: '#301a47',
+    panelBorder: 'rgba(255, 107, 107, 0.26)',
+    accent: '#ff8a5b',
+    accentSoft: 'rgba(255, 138, 91, 0.16)',
+    text: '#fff0eb',
+    muted: '#bf9ac7',
+    stripBackdrop: '#11091a',
+    selectionBg: '#ff6b6b',
+    selectionText: '#1a0c1f',
+    swatch: ['#190f24', '#c94b7c', '#ff8a5b'],
+  },
+};
+
+export const FONT_PRESETS: Record<FontFamilyId, FontPreset> = {
+  artbook: {
+    id: 'artbook',
+    label: 'Art Book Next',
+    description: 'Changa One Italic + Roboto (original)',
+    displayFont: '"ChangaOne-ES", Impact, sans-serif',
+    displayStyle: 'italic',
+    uiFont: '"Roboto-ES", system-ui, -apple-system, sans-serif',
+    displayScale: 1,
+  },
+  clean: {
+    id: 'clean',
+    label: 'Modern Clean',
+    description: 'Space Grotesk + Inter',
+    displayFont: '"Space Grotesk", system-ui, sans-serif',
+    displayStyle: 'normal',
+    displayTracking: '-0.02em',
+    uiFont: '"Inter", system-ui, sans-serif',
+    displayScale: 0.96,
+  },
+  poster: {
+    id: 'poster',
+    label: 'Bold Poster',
+    description: 'Bebas Neue + Barlow',
+    displayFont: '"Bebas Neue", Impact, sans-serif',
+    displayStyle: 'normal',
+    displayTracking: '0.06em',
+    uiFont: '"Barlow", system-ui, sans-serif',
+    displayScale: 1.12,
+  },
+  editorial: {
+    id: 'editorial',
+    label: 'Editorial Serif',
+    description: 'Playfair Display + Inter',
+    displayFont: '"Playfair Display", Georgia, serif',
+    displayStyle: 'italic',
+    uiFont: '"Inter", system-ui, sans-serif',
+    displayScale: 0.95,
+  },
+  cyber: {
+    id: 'cyber',
+    label: 'Cyber Tech',
+    description: 'Orbitron + Rajdhani',
+    displayFont: '"Orbitron", system-ui, sans-serif',
+    displayStyle: 'normal',
+    displayTracking: '0.04em',
+    uiFont: '"Rajdhani", system-ui, sans-serif',
+    displayScale: 0.84,
+  },
+  arcade: {
+    id: 'arcade',
+    label: 'Arcade 8-Bit',
+    description: 'Press Start 2P + JetBrains Mono',
+    displayFont: '"Press Start 2P", monospace',
+    displayStyle: 'normal',
+    displayTracking: '0.02em',
+    uiFont: '"JetBrains Mono", monospace',
+    displayScale: 0.56,
+  },
+  mono: {
+    id: 'mono',
+    label: 'Terminal Mono',
+    description: 'JetBrains Mono (BIOS style)',
+    displayFont: '"JetBrains Mono", monospace',
+    displayStyle: 'normal',
+    displayTracking: '-0.02em',
+    uiFont: '"JetBrains Mono", monospace',
+    displayScale: 0.84,
+  },
+  handheld: {
+    id: 'handheld',
+    label: 'Playful Handheld',
+    description: 'Fredoka + Nunito',
+    displayFont: '"Fredoka", system-ui, sans-serif',
+    displayStyle: 'normal',
+    uiFont: '"Nunito", system-ui, sans-serif',
+    displayScale: 0.96,
+  },
 };
 
 export const ASPECT_RATIOS: Record<
@@ -608,12 +862,16 @@ export const LANGUAGE_DISPLAY_NAMES: Record<string, string> = {
 
 export const FEATURED_SYSTEMS: string[] = [
   'snes',
+  'sfc',
   'nes',
+  'famicom',
   'gba',
   'gb',
   'gbc',
   'n64',
   'gc',
+  'nds',
+  '3ds',
   'psx',
   'ps2',
   'psp',
@@ -623,7 +881,6 @@ export const FEATURED_SYSTEMS: string[] = [
   'saturn',
   'arcade',
   'neogeo',
-  'nds',
   'switch',
   'wii',
   'atarilynx',
@@ -631,6 +888,9 @@ export const FEATURED_SYSTEMS: string[] = [
   'tg16',
   'gamegear',
   'mastersystem',
+  'pico8',
+  'doom',
+  'kodi',
   'auto-allgames',
   'auto-favorites',
   'auto-lastplayed',
@@ -767,6 +1027,51 @@ export function resolveArtworkUrl(
   return { url: null, isFallback: false };
 }
 
+export function resolveArtworkWithFallback(
+  activeSet: ArtworkSetInfo | undefined,
+  fallbackSet: ArtworkSetInfo | undefined,
+  systemId: string,
+): { url: string | null; isFallback: boolean; sourceLabel: string | null } {
+  if (activeSet?.files[systemId]) {
+    return {
+      url: activeSet.files[systemId],
+      isFallback: false,
+      sourceLabel: activeSet.label,
+    };
+  }
+  if (activeSet?.files['_default'] && (!fallbackSet || fallbackSet.id === activeSet.id)) {
+    return {
+      url: activeSet.files['_default'],
+      isFallback: true,
+      sourceLabel: `${activeSet.label} (_default)`,
+    };
+  }
+  if (fallbackSet && fallbackSet.id !== activeSet?.id) {
+    if (fallbackSet.files[systemId]) {
+      return {
+        url: fallbackSet.files[systemId],
+        isFallback: true,
+        sourceLabel: fallbackSet.label,
+      };
+    }
+    if (fallbackSet.files['_default']) {
+      return {
+        url: fallbackSet.files['_default'],
+        isFallback: true,
+        sourceLabel: `${fallbackSet.label} (_default)`,
+      };
+    }
+  }
+  if (activeSet?.files['_default']) {
+    return {
+      url: activeSet.files['_default'],
+      isFallback: true,
+      sourceLabel: `${activeSet.label} (_default)`,
+    };
+  }
+  return { url: null, isFallback: false, sourceLabel: null };
+}
+
 export interface PreviewMenuEntry {
   iconName: string;
   label: string;
@@ -809,7 +1114,19 @@ export const ES_MENU_ENTRIES: PreviewMenuEntry[] = [
     iconName: 'menu-icon-network.svg',
     label: 'Network Settings',
     group: 'Hardware',
-    description: 'Status icons: network-icon-on, network-icon-wired, network-icon-off',
+    description: 'Status icons: Wi-Fi levels, wired, hotspot, VPN & offline',
+  },
+  {
+    iconName: 'menu-icon-bluetooth.svg',
+    label: 'Bluetooth Devices',
+    group: 'Hardware',
+    description: 'Pair wireless controllers and headsets (network-icon-bluetooth.svg)',
+  },
+  {
+    iconName: 'menu-icon-themes.svg',
+    label: 'Color Schemes & Fonts',
+    group: 'Theme Configuration',
+    description: '14 color palettes and 8 typography pairings ready to preview',
   },
   {
     iconName: 'menu-icon-achievements.svg',

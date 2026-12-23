@@ -47,12 +47,12 @@
 }
 
 .font-es-logo {
-  font-family: "ChangaOne-ES", Impact, sans-serif;
-  font-style: italic;
+  font-family: var(--es-display-font, "ChangaOne-ES", Impact, sans-serif);
+  font-style: var(--es-display-style, italic);
 }
 
 .font-es-ui {
-  font-family: "Roboto-ES", system-ui, -apple-system, sans-serif;
+  font-family: var(--es-ui-font, "Roboto-ES", system-ui, -apple-system, sans-serif);
 }
 
 /* Custom slim scrollbar for dense asset grids */

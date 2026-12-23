@@ -4,14 +4,16 @@ import type {
   ArtworkSetInfo,
   AspectRatioId,
   BatteryLevelId,
+  BluetoothStatusId,
   ColorScheme,
+  FontPreset,
   LanguageInfo,
   NetworkStatusId,
 } from '../types/theme';
 import {
   ASPECT_RATIOS,
   formatSystemName,
-  resolveArtworkUrl,
+  resolveArtworkWithFallback,
 } from '../types/theme';
 import { StatusBar } from './StatusBar';
 import { HelpBar } from './HelpBar';
@@ -20,6 +22,7 @@ interface SystemViewPreviewProps {
   scheme: ColorScheme;
   aspectRatio: AspectRatioId;
   artworkSet: ArtworkSetInfo | undefined;
+  fallbackArtworkSet?: ArtworkSetInfo;
   carouselSystems: string[];
   activeIndex: number;
   onSelectIndex: (nextIndex: number) => void;
@@ -27,6 +30,7 @@ interface SystemViewPreviewProps {
   onCompareSystem: (systemId: string) => void;
   onOpenStudio: (systemId: string) => void;
   language: LanguageInfo;
+  fontPreset: FontPreset;
   fontScale: number;
   showClock: boolean;
   clockText: string;
@@ -34,6 +38,8 @@ interface SystemViewPreviewProps {
   showBattery: boolean;
   batteryLevel: BatteryLevelId;
   networkStatus: NetworkStatusId;
+  showBluetooth: boolean;
+  bluetoothStatus: BluetoothStatusId;
 }
 
 const SLOTS = [-2, -1, 0, 1, 2];
@@ -47,6 +53,7 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
   scheme,
   aspectRatio,
   artworkSet,
+  fallbackArtworkSet,
   carouselSystems,
   activeIndex,
   onSelectIndex,
@@ -54,6 +61,7 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
   onCompareSystem,
   onOpenStudio,
   language,
+  fontPreset,
   fontScale,
   showClock,
   clockText,
@@ -61,11 +69,17 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
   showBattery,
   batteryLevel,
   networkStatus,
+  showBluetooth,
+  bluetoothStatus,
 }) => {
   const ratioMeta = ASPECT_RATIOS[aspectRatio];
   const count = carouselSystems.length;
   const activeSystemId = carouselSystems[wrapIndex(activeIndex, count)] ?? 'snes';
-  const activeResolved = resolveArtworkUrl(artworkSet, activeSystemId);
+  const activeResolved = resolveArtworkWithFallback(
+    artworkSet,
+    fallbackArtworkSet,
+    activeSystemId,
+  );
 
   // Deterministic preview game count so labels switch between singular/plural cleanly
   const sampleGameCount =
@@ -82,22 +96,27 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
     <div className="flex flex-col items-center justify-center w-full h-full min-h-0 p-3 sm:p-5">
       {/* Aspect-locked EmulationStation viewport */}
       <div
-        className="relative flex flex-col w-full overflow-hidden rounded-lg shadow-2xl transition-all duration-300"
-        style={{
-          aspectRatio: ratioMeta.cssRatio,
-          maxHeight: 'calc(100vh - 150px)',
-          maxWidth:
-            aspectRatio === '1:1'
-              ? '620px'
-              : aspectRatio === '4:3'
-                ? '820px'
-                : aspectRatio === '3:2'
-                  ? '900px'
-                  : '1080px',
-          backgroundColor: scheme.bg,
-          border: `1px solid ${scheme.panelBorder}`,
-          color: scheme.text,
-        }}
+        className="font-es-ui relative flex flex-col w-full overflow-hidden rounded-lg shadow-2xl transition-all duration-300"
+        style={
+          {
+            aspectRatio: ratioMeta.cssRatio,
+            maxHeight: 'calc(100vh - 150px)',
+            maxWidth:
+              aspectRatio === '1:1'
+                ? '620px'
+                : aspectRatio === '4:3'
+                  ? '820px'
+                  : aspectRatio === '3:2'
+                    ? '900px'
+                    : '1080px',
+            backgroundColor: scheme.bg,
+            border: `1px solid ${scheme.panelBorder}`,
+            color: scheme.text,
+            '--es-display-font': fontPreset.displayFont,
+            '--es-display-style': fontPreset.displayStyle,
+            '--es-ui-font': fontPreset.uiFont,
+          } as React.CSSProperties
+        }
       >
         {/* Top bar */}
         <div
@@ -133,7 +152,7 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
                   color: scheme.isLight ? '#92400e' : '#fcd34d',
                 }}
               >
-                _default fallback
+                fallback: {activeResolved.sourceLabel ?? '_default'}
               </span>
             )}
           </div>
@@ -145,6 +164,8 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
             batteryLevel={batteryLevel}
             showBattery={showBattery}
             networkStatus={networkStatus}
+            showBluetooth={showBluetooth}
+            bluetoothStatus={bluetoothStatus}
             fontScale={fontScale}
           />
         </div>
@@ -158,7 +179,11 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
             {visibleSlots.map((offset) => {
               const idx = wrapIndex(activeIndex + offset, count);
               const systemId = carouselSystems[idx];
-              const resolved = resolveArtworkUrl(artworkSet, systemId);
+              const resolved = resolveArtworkWithFallback(
+                artworkSet,
+                fallbackArtworkSet,
+                systemId,
+              );
               const isCenter = offset === 0;
               const distance = Math.abs(offset);
 
@@ -247,9 +272,10 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
           {/* Center System Title in authentic ChangaOne-Italic.ttf */}
           <div className="relative z-20 self-end w-full flex flex-col items-center text-center px-6 pb-5 pt-2">
             <h2
-              className="font-es-logo leading-none tracking-wide drop-shadow-md transition-all"
+              className="font-es-logo leading-none drop-shadow-md transition-all"
               style={{
-                fontSize: `${Math.round((isCompact ? 38 : 50) * fontScale)}px`,
+                fontSize: `${Math.round((isCompact ? 38 : 50) * fontScale * (fontPreset.displayScale ?? 1))}px`,
+                letterSpacing: fontPreset.displayTracking ?? '0.025em',
                 color: scheme.text,
               }}
             >
@@ -307,7 +333,7 @@ export const SystemViewPreview: React.FC<SystemViewPreviewProps> = ({
                   border: `1px solid ${scheme.panelBorder}`,
                 }}
               >
-                Menu Preview
+                Theme Options
               </button>
             </div>
           </div>
