@@ -1,0 +1,22 @@
+<theme>
+   <view name="system">
+      <helpsystem name="help"><origin>0 0</origin><pos>2 2</pos></helpsystem>
+      <image name="kb-help-system-0" extra="static">
+         <path>./_inc/brand/help-system.png</path>
+         <origin>0.500000 0.5</origin>
+         <pos>0.500000 0.96875</pos>
+         <maxSize>0.940000 0.0625</maxSize>
+         <zIndex>52</zIndex>
+      </image>
+   </view>
+   <view name="basic,detailed,video">
+      <helpsystem name="help"><origin>0 0</origin><pos>2 2</pos></helpsystem>
+      <image name="kb-help-games-0" extra="static">
+         <path>./_inc/brand/help-games.png</path>
+         <origin>0.500000 0.5</origin>
+         <pos>0.500000 0.96875</pos>
+         <maxSize>0.940000 0.0625</maxSize>
+         <zIndex>52</zIndex>
+      </image>
+   </view>
+</theme>

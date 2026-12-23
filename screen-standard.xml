@@ -1,0 +1,11 @@
+<theme>
+   <variables>
+      <clockWidth>0.1566667</clockWidth>
+      <endFull>0.868125</endFull>
+      <btFull>0.7197917</btFull>
+      <btCompact>0.8297917</btCompact>
+      <carouselCount>5</carouselCount>
+      <listWidth>0.375</listWidth>
+      <logoWidth>0.359375</logoWidth>
+   </variables>
+</theme>

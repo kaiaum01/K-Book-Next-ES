@@ -9,8 +9,8 @@
          <logoScale>2</logoScale>
          <logoSize>0.25 0.15</logoSize>
          <maxLogoCount>2</maxLogoCount>
-         <scrollSound>./_inc/sounds/scroll.wav</scrollSound>
-         <defaultTransition>instant</defaultTransition>
+         <scrollSound>${navSound}</scrollSound>
+         <defaultTransition>${navMotion}</defaultTransition>
       </carousel>
 
       <image name="logo">
@@ -32,7 +32,7 @@
          <path>./_inc/${artFolder}/${system.theme}.png</path>
          <origin>0.5 0.5</origin>
          <pos>0.5 0.5</pos>
-         <size>0 1</size>
+         <maxSize>1 1</maxSize>
          <color>${systemArtColor}</color>
          <saturation>${systemArtSaturation}</saturation>
          <zIndex>5</zIndex>
@@ -51,7 +51,7 @@
       <image name="system-art-mask" extra="true">
          <origin>0.5 0</origin>
          <pos>0.5 0</pos>
-         <size>0 1</size>
+         <maxSize>1 1</maxSize>
          <path>./_inc/images/system-art-mask-4-3.png</path>
          <color>${systemMaskColor}</color>
          <zIndex>4</zIndex>

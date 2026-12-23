@@ -1,0 +1,11 @@
+<theme>
+   <variables>
+      <statusVisible>false</statusVisible>
+      <clockVisible>false</clockVisible>
+      <statusCenter>2</statusCenter>
+      <statusTop>2</statusTop>
+      <clockY>2</clockY>
+      <btX>0.868</btX>
+      <indicatorEnd>0.978125</indicatorEnd>
+   </variables>
+</theme>

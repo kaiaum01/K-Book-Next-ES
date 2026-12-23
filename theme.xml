@@ -1,5 +1,5 @@
 <!--
-theme name:    K-Book-Next-ES 1.0.0
+theme name:    K-Book-Next-ES 1.1.0
 original theme: Anthony Caccese
 license:       creative commons CC-BY-NC-SA
 -->
@@ -12,18 +12,26 @@ license:       creative commons CC-BY-NC-SA
 
    <subset name="theme-preset" displayName="Tema">
       <include name="kbook" displayName="K-Book-Next-ES">./preset-kbook.xml</include>
-      <include name="ph9" displayName="PH 9.0">./preset-ph9.xml</include>
+      <include name="ph9" displayName="Artbook">./preset-ph9.xml</include>
+   </subset>
+
+   <subset name="kbook-logo" displayName="Logo de abertura">
+      <include name="davos" displayName="DavOS">./logo-davos.xml</include>
+      <include name="es" displayName="EmulationStation">./logo-es.xml</include>
+      <include name="kbook" displayName="K-Book Clássica">./logo-kbook.xml</include>
+      <include name="orbit" displayName="K-Book Órbita">./logo-orbit.xml</include>
+      <include name="pixel" displayName="K-Book Pixel">./logo-pixel.xml</include>
    </subset>
 
    <subset name="system-logos" displayName="Logos dos sistemas">
-      <include name="ph" displayName="Padrão (PNG)">./system-logos-ph.xml</include>
+      <include name="ph" displayName="Padrão">./system-logos-ph.xml</include>
       <include name="abn" displayName="Art Book Next">./system-logos-abn.xml</include>
       <include name="custom" displayName="Personalizados">./system-logos-custom.xml</include>
    </subset>
 
    <subset name="font-size" displayName="Tamanho da fonte">
-      <include name="default" displayName="Normal">./font-size-default.xml</include>
       <include name="small" displayName="Pequena">./font-size-small.xml</include>
+      <include name="default" displayName="Normal">./font-size-default.xml</include>
       <include name="large" displayName="Grande">./font-size-large.xml</include>
       <include name="xlarge" displayName="Extra grande">./font-size-xlarge.xml</include>
    </subset>
@@ -32,6 +40,59 @@ license:       creative commons CC-BY-NC-SA
       <include name="1-seconds" displayName="1 s">./gamelist-video-delay-1-seconds.xml</include>
       <include name="2-seconds" displayName="2 s">./gamelist-video-delay-2-seconds.xml</include>
       <include name="5-seconds" displayName="5 s">./gamelist-video-delay-5-seconds.xml</include>
+   </subset>
+
+   <subset name="screen-shape" displayName="Proporção da tela">
+      <include name="standard" displayName="4:3 e 5:4 (padrão)">./screen-standard.xml</include>
+      <include name="wide" displayName="3:2, 16:10 e 16:9">./screen-wide.xml</include>
+      <include name="ultra" displayName="Ultralarga (21:9 ou maior)">./screen-ultra.xml</include>
+      <include name="square" displayName="Quadrada (1:1)">./screen-square.xml</include>
+      <include name="portrait" displayName="Vertical (3:4 e 9:16)">./screen-portrait.xml</include>
+   </subset>
+
+   <subset name="status-bar" displayName="Barra de status">
+      <include name="full" displayName="Completa">./status-bar-full.xml</include>
+      <include name="compact" displayName="Sem relógio">./status-bar-compact.xml</include>
+      <include name="hidden" displayName="Oculta">./status-bar-hidden.xml</include>
+   </subset>
+
+   <subset name="clock-px" displayName="Relógio (px)">
+      <include name="px14" displayName="14 px (padrão)">./clock-14px.xml</include>
+      <include name="px12" displayName="12 px">./clock-12px.xml</include>
+      <include name="px16" displayName="16 px">./clock-16px.xml</include>
+      <include name="px18" displayName="18 px">./clock-18px.xml</include>
+      <include name="px20" displayName="20 px">./clock-20px.xml</include>
+   </subset>
+
+   <subset name="indicator-px" displayName="Bateria e Wi-Fi (px)">
+      <include name="px19" displayName="19 px (padrão)">./indicator-19px.xml</include>
+      <include name="px14" displayName="14 px">./indicator-14px.xml</include>
+      <include name="px16" displayName="16 px">./indicator-16px.xml</include>
+      <include name="px18" displayName="18 px">./indicator-18px.xml</include>
+      <include name="px20" displayName="20 px">./indicator-20px.xml</include>
+      <include name="px22" displayName="22 px">./indicator-22px.xml</include>
+      <include name="px24" displayName="24 px">./indicator-24px.xml</include>
+   </subset>
+
+   <subset name="bluetooth-px" displayName="Bluetooth (px)">
+      <include name="px16" displayName="16 px (padrão)">./bluetooth-16px.xml</include>
+      <include name="px14" displayName="14 px">./bluetooth-14px.xml</include>
+      <include name="px18" displayName="18 px">./bluetooth-18px.xml</include>
+      <include name="px20" displayName="20 px">./bluetooth-20px.xml</include>
+      <include name="px22" displayName="22 px">./bluetooth-22px.xml</include>
+      <include name="px24" displayName="24 px">./bluetooth-24px.xml</include>
+   </subset>
+
+   <subset name="navigation-audio" displayName="Som de navegação">
+      <include name="page" displayName="K-Book">./navigation-audio-page.xml</include>
+      <include name="soft" displayName="Suave">./navigation-audio-soft.xml</include>
+      <include name="scroll" displayName="Clássico">./navigation-audio-scroll.xml</include>
+      <include name="mute" displayName="Desligado">./navigation-audio-mute.xml</include>
+   </subset>
+
+   <subset name="navigation-motion" displayName="Transição do carrossel">
+      <include name="instant" displayName="Instantânea">./navigation-motion-instant.xml</include>
+      <include name="fade" displayName="Suave">./navigation-motion-fade.xml</include>
    </subset>
 
    <subset name="network-icon" displayName="Ícone de rede">
@@ -61,18 +122,19 @@ license:       creative commons CC-BY-NC-SA
       <include name="studio-nord" displayName="Nord Frost">./studio-color-scheme-nord.xml</include>
       <include name="studio-dracula" displayName="Dracula">./studio-color-scheme-dracula.xml</include>
       <include name="studio-sunset" displayName="Outrun">./studio-color-scheme-sunset.xml</include>
-      <include name="ph9-art-book-next" displayName="PH 9.0 - Art Book Next">./ph9-art-book-next.xml</include>
-      <include name="ph9-art-book" displayName="PH 9.0 - Art Book">./ph9-art-book.xml</include>
-      <include name="ph9-steam-os" displayName="PH 9.0 - Steam OS">./ph9-steam-os.xml</include>
-      <include name="ph9-snes" displayName="PH 9.0 - SNES">./ph9-snes.xml</include>
-      <include name="ph9-famicom" displayName="PH 9.0 - Famicom">./ph9-famicom.xml</include>
-      <include name="ph9-black" displayName="PH 9.0 - Black">./ph9-black.xml</include>
-      <include name="ph9-grayscale" displayName="PH 9.0 - Grayscale">./ph9-grayscale.xml</include>
+      <include name="ph9-art-book-next" displayName="Artbook - Art Book Next">./ph9-art-book-next.xml</include>
+      <include name="ph9-art-book" displayName="Artbook - Art Book">./ph9-art-book.xml</include>
+      <include name="ph9-steam-os" displayName="Artbook - Steam OS">./ph9-steam-os.xml</include>
+      <include name="ph9-snes" displayName="Artbook - SNES">./ph9-snes.xml</include>
+      <include name="ph9-famicom" displayName="Artbook - Famicom">./ph9-famicom.xml</include>
+      <include name="ph9-black" displayName="Artbook - Black">./ph9-black.xml</include>
+      <include name="ph9-grayscale" displayName="Artbook - Grayscale">./ph9-grayscale.xml</include>
    </subset>
 
 
    <!-- Fonts -->
    <subset name="fontt" displayName="Fonte">
+      <include name="studio-roboto" displayName="Roboto">./studio-fontt-roboto.xml</include>
       <include name="auto" displayName="Do tema">./auto.xml</include>
       <include name="studio-artbook" displayName="K-Book-Next-ES">./studio-fontt-artbook.xml</include>
       <include name="studio-clean" displayName="Modern Clean">./studio-fontt-clean.xml</include>
@@ -82,9 +144,9 @@ license:       creative commons CC-BY-NC-SA
       <include name="studio-arcade" displayName="Arcade 8-Bit">./studio-fontt-arcade.xml</include>
       <include name="studio-mono" displayName="Terminal Mono">./studio-fontt-mono.xml</include>
       <include name="studio-handheld" displayName="Playful Handheld">./studio-fontt-handheld.xml</include>
-      <include name="ph9-font1" displayName="PH 9.0 - PretendardGOV">./ph9-font1.xml</include>
-      <include name="ph9-font2" displayName="PH 9.0 - NanumSquareNeo">./ph9-font2.xml</include>
-      <include name="ph9-font3" displayName="PH 9.0 - Oxygen">./ph9-font3.xml</include>
+      <include name="ph9-font1" displayName="Artbook - PretendardGOV">./ph9-font1.xml</include>
+      <include name="ph9-font2" displayName="Artbook - NanumSquareNeo">./ph9-font2.xml</include>
+      <include name="ph9-font3" displayName="Artbook - Oxygen">./ph9-font3.xml</include>
    </subset>
 <!--    System View Style -->
    <subset name="system-view-style" displayName="Carrossel">
@@ -107,13 +169,11 @@ license:       creative commons CC-BY-NC-SA
       <include name="on" displayName="Ativada">./game-count-on.xml</include>
    </subset>
 
-  <!-- help system for different language added -->
    <subset name="help" displayName="Barra de ajuda">
+      <include name="centered" displayName="Centralizada">./help-centered.xml</include>
+      <include name="spread" displayName="Ajustada à tela">./help-spread.xml</include>
       <include name="no" displayName="Oculta">./helpbar-off.xml</include>
-      <include name="ko" displayName="Coreano">./lang-ko.xml</include>
-      <include name="en" displayName="Visível">./lang-en.xml</include>
    </subset>
-
 
    <subset name="gamelist-view-artwork" displayName="Arte do jogo (detalhes)">
       <include name="ph" displayName="Padrão">./gamelist-view-artwork-ph.xml</include>
@@ -132,8 +192,9 @@ license:       creative commons CC-BY-NC-SA
       <image name="studio-bt" extra="true">
          <path>${btPath}</path>
          <origin>0.5 0.5</origin>
-         <pos>0.864 0.056</pos>
-         <maxSize>0.03 0.04</maxSize>
+         <pos>${btX} ${statusCenter}</pos>
+         <maxSize>${bluetoothWidth} ${bluetoothHeight}</maxSize>
+         <visible>${statusVisible}</visible>
          <color>${btTint}</color>
          <zIndex>55</zIndex>
       </image>
@@ -143,13 +204,22 @@ license:       creative commons CC-BY-NC-SA
          <visible>false</visible>
       </controllerActivity>
       <text name="clock">
-         <pos>1 1</pos>
+         <origin>1 0.5</origin>
+         <pos>0.978125 ${clockY}</pos>
+         <visible>${clockVisible}</visible>
+         <size>${clockWidth} 0.0625</size>
+         <alignment>right</alignment>
+         <fontPath>./_inc/fonts/Roboto-Regular.ttf</fontPath>
+         <fontSize>${clockHeight}</fontSize>
+         <color>ffffff</color>
+         <zIndex>56</zIndex>
       </text>
       <batteryIndicator name="batteryIndicator">
-         <color>${statusBarIconColor}</color>
-         <itemSpacing>0</itemSpacing>
-         <pos>0 0.03125</pos><!-- 0 15 -->
-         <size>0.978125 0.05</size><!-- 626 32 -->
+         <color>ffffff</color>
+         <itemSpacing>0.008</itemSpacing>
+         <pos>0 ${indicatorY}</pos>
+         <size>${indicatorEnd} ${indicatorHeight}</size>
+         <visible>${statusVisible}</visible>
          <full>./_inc/images/battery-100-vertical.svg</full>
          <at75>./_inc/images/battery-75-vertical.svg</at75>
          <at50>./_inc/images/battery-50-vertical.svg</at50>
@@ -173,24 +243,6 @@ license:       creative commons CC-BY-NC-SA
          <fontSize>0.0875</fontSize><!-- 42 -->
       </text>
 
-      <helpsystem name="help">
-<!--          <origin>0.5 0.5</origin>
-         <pos>0.5 0.97</pos> -->
-         <textColor>${helpTextColor}</textColor>
-         <iconColor>${helpIconColor}</iconColor>
-         <fontPath>${fontLight}</fontPath>
-<!-- 		 <fontSize>0.036</fontSize> -->
-         <zIndex>50</zIndex>
-      </helpsystem>
-      <image name="help-background" extra="static">
-         <origin>0 1</origin>
-         <pos>0 1</pos>
-         <size>1 0.062</size><!-- 100% 125 -->
-         <path>${spacerImage}</path>
-         <tile>true</tile>
-         <color>${helpBackgroundColor}</color>
-         <zIndex>49</zIndex>
-      </image>
 
    </view>
 
@@ -199,9 +251,9 @@ license:       creative commons CC-BY-NC-SA
 <!--          <path>./_inc/logo/${system.theme}.svg</path> -->
          <path>./_inc/logo/${system.theme}.png</path>
          <path>./_inc/${logoFolder}/${system.theme}.${logoExt}</path>
-         <maxSize>0.359375 0.104166666666667</maxSize><!-- 230 50 -->
+         <maxSize>${logoWidth} 0.104166666666667</maxSize><!-- 230 50 -->
          <origin>0.5 0.5</origin>
-         <maxSize>0.359375 0.104166666666667</maxSize><!-- 230 50 -->
+         <maxSize>${logoWidth} 0.104166666666667</maxSize><!-- 230 50 -->
          <color>${gamelistListLogoColor}</color>
          <zIndex>5</zIndex>
       </image>
@@ -210,7 +262,7 @@ license:       creative commons CC-BY-NC-SA
          <forceUppercase>true</forceUppercase>
          <lineSpacing>1</lineSpacing>
          <alignment>center</alignment>
-         <size>0.359375 0.104166666666667</size><!-- 230 50 -->
+         <size>${logoWidth} 0.104166666666667</size><!-- 230 50 -->
          <fontSize>0.05</fontSize>
       </text>
       <image name="background" extra="true">
@@ -223,24 +275,6 @@ license:       creative commons CC-BY-NC-SA
          <color>${backgroundColor}</color>
       </image>
 
-      <helpsystem name="help">
-<!--          <origin>0 0</origin>
-         <pos>0.01 0.955</pos> -->
-         <textColor>${helpTextColor}</textColor>
-         <iconColor>${helpIconColor}</iconColor>
-         <fontPath>${fontLight}</fontPath>
-<!-- 		 <fontSize>0.032</fontSize> -->
-         <zIndex>50</zIndex>
-      </helpsystem>
-      <image name="help-background" extra="static">
-         <origin>0 1</origin>
-         <pos>0 1</pos>
-         <size>1 0.062</size><!-- 100% 125 -->
-         <path>${spacerImage}</path>
-         <tile>true</tile>
-         <color>${helpBackgroundColor}</color>
-         <zIndex>49</zIndex>
-      </image>
 
       <textlist name="gamelist">
          <origin>0 0</origin> <!-- alignment is diffrent at basic view -->
@@ -249,7 +283,7 @@ license:       creative commons CC-BY-NC-SA
          <selectedColor>${gamelistListTextlistSelectedColor}</selectedColor>
          <primaryColor>${gamelistListTextlistUnselectedColor}</primaryColor>
          <secondaryColor>${gamelistListTextlistUnselectedColor}</secondaryColor>
-         <scrollSound>./_inc/sounds/scroll.wav</scrollSound>
+         <scrollSound>${navSound}</scrollSound>
          <zIndex>5</zIndex>
 <!--          <fontSize>0.038</fontSize>
          <lineSpacing>1.5125</lineSpacing> -->
@@ -278,7 +312,7 @@ license:       creative commons CC-BY-NC-SA
          <origin>0.5 0</origin>
          <alignment>center</alignment>
          <pos>0.5 0.229166666666667</pos><!-- 50% 110 -->
-         <size>0.84375 0.725</size><!-- 540 348 -->
+         <size>0.84375 0.7</size><!-- 540 348 -->
       </textlist>
       <image name="gamelist-background" extra="true">
          <size>1 1</size>
@@ -297,7 +331,7 @@ license:       creative commons CC-BY-NC-SA
          <origin>0 0</origin>
          <alignment>left</alignment>
          <pos>0.0546875 0.229166666666667</pos><!-- 35 110 -->
-         <size>0.375 0.725</size><!-- 240 348 -->
+         <size>${listWidth} 0.7</size><!-- 240 348 -->
       </textlist>
 
       <text name="md_lbl_rating,md_lbl_developer,md_developer,md_lbl_publisher,md_publisher,md_lbl_playcount,md_playcount,md_lbl_lastplayed,md_lbl_players,md_players,md_lbl_releasedate,md_lbl_genre,md_genre,n,md_name,md_lbl_gametime,md_gametime">

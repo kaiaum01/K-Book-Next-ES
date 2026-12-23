@@ -1,6 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-  <g id="Artboard11" transform="matrix(0.407407, 0, 0, 0.407407, 1.00001, 1.00001)">
-    <path d="M18,18L18,0L36,0L36,18L54,18L54,36L36,36L36,54L18,54L18,36L0,36L0,18L18,18Z" style="fill:white;"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M9 9H23Q27 9 28 16L30 24Q29 30 23 24L20 21H12L9 24Q3 30 2 24L4 16Q5 9 9 9ZM8 15H14M11 12V18M21 16H21.4M24 13H24.4" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>

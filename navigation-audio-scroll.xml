@@ -1,0 +1,5 @@
+<theme>
+   <variables>
+      <navSound>./_inc/sounds/scroll.wav</navSound>
+   </variables>
+</theme>

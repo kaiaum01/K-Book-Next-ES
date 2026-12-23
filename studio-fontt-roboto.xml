@@ -1,0 +1,9 @@
+<theme>
+   <variables>
+      <titleFont>./_inc/fonts/Roboto-Bold.ttf</titleFont>
+      <fontLogo>./_inc/fonts/Roboto-Bold.ttf</fontLogo>
+      <fontBold>./_inc/fonts/Roboto-Bold.ttf</fontBold>
+      <fontLight>./_inc/fonts/Roboto-Light.ttf</fontLight>
+      <fontRegular>./_inc/fonts/Roboto-Regular.ttf</fontRegular>
+   </variables>
+</theme>

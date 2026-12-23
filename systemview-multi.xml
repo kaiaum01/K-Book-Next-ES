@@ -9,9 +9,9 @@
          <logoScale>1</logoScale>
          <logoSize>1 1</logoSize>
          <zIndex>3</zIndex>
-         <maxLogoCount>4</maxLogoCount>
-         <scrollSound>./_inc/sounds/scroll.wav</scrollSound>
-         <defaultTransition>instant</defaultTransition>
+         <maxLogoCount>${carouselCount}</maxLogoCount>
+         <scrollSound>${navSound}</scrollSound>
+         <defaultTransition>${navMotion}</defaultTransition>
       </carousel>
       <image name="logo"> <!-- system slice -->
          <path>./_inc/${artFolder}/${artFallback}.png</path>

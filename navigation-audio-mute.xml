@@ -1,0 +1,5 @@
+<theme>
+   <variables>
+      <navSound>./_inc/sounds/mute.wav</navSound>
+   </variables>
+</theme>

@@ -1,0 +1,71 @@
+<theme>
+   <view name="system">
+      <helpsystem name="help"><origin>0 0</origin><pos>2 2</pos></helpsystem>
+      <image name="kb-help-system-0" extra="static">
+         <path>./_inc/brand/help-system-0.png</path>
+         <origin>0.000000 0.5</origin>
+         <pos>0.025000 0.96875</pos>
+         <maxSize>0.228065 0.0625</maxSize>
+         <zIndex>52</zIndex>
+      </image>
+      <image name="kb-help-system-1" extra="static">
+         <path>./_inc/brand/help-system-1.png</path>
+         <origin>0.333333 0.5</origin>
+         <pos>0.331040 0.96875</pos>
+         <maxSize>0.183924 0.0625</maxSize>
+         <zIndex>52</zIndex>
+      </image>
+      <image name="kb-help-system-2" extra="static">
+         <path>./_inc/brand/help-system-2.png</path>
+         <origin>0.666667 0.5</origin>
+         <pos>0.627271 0.96875</pos>
+         <maxSize>0.235422 0.0625</maxSize>
+         <zIndex>52</zIndex>
+      </image>
+      <image name="kb-help-system-3" extra="static">
+         <path>./_inc/brand/help-system-3.png</path>
+         <origin>1.000000 0.5</origin>
+         <pos>0.975000 0.96875</pos>
+         <maxSize>0.252589 0.0625</maxSize>
+         <zIndex>52</zIndex>
+      </image>
+   </view>
+   <view name="basic,detailed,video">
+      <helpsystem name="help"><origin>0 0</origin><pos>2 2</pos></helpsystem>
+      <image name="kb-help-games-0" extra="static">
+         <path>./_inc/brand/help-games-0.png</path>
+         <origin>0.000000 0.5</origin>
+         <pos>0.025000 0.96875</pos>
+         <maxSize>0.175472 0.0625</maxSize>
+         <zIndex>52</zIndex>
+      </image>
+      <image name="kb-help-games-1" extra="static">
+         <path>./_inc/brand/help-games-1.png</path>
+         <origin>0.250000 0.5</origin>
+         <pos>0.245991 0.96875</pos>
+         <maxSize>0.132075 0.0625</maxSize>
+         <zIndex>52</zIndex>
+      </image>
+      <image name="kb-help-games-2" extra="static">
+         <path>./_inc/brand/help-games-2.png</path>
+         <origin>0.500000 0.5</origin>
+         <pos>0.433962 0.96875</pos>
+         <maxSize>0.152830 0.0625</maxSize>
+         <zIndex>52</zIndex>
+      </image>
+      <image name="kb-help-games-3" extra="static">
+         <path>./_inc/brand/help-games-3.png</path>
+         <origin>0.750000 0.5</origin>
+         <pos>0.706840 0.96875</pos>
+         <maxSize>0.245283 0.0625</maxSize>
+         <zIndex>52</zIndex>
+      </image>
+      <image name="kb-help-games-4" extra="static">
+         <path>./_inc/brand/help-games-4.png</path>
+         <origin>1.000000 0.5</origin>
+         <pos>0.975000 0.96875</pos>
+         <maxSize>0.194340 0.0625</maxSize>
+         <zIndex>52</zIndex>
+      </image>
+   </view>
+</theme>
